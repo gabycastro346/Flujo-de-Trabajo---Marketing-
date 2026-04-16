@@ -1,0 +1,2068 @@
+<!DOCTYPE html>
+<!-- saved from url=(0058)file:///Users/gabycastro/Downloads/flujo_marketing_v3.html -->
+<html lang="es"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Flujo de Trabajo — Marketing</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800&family=JetBrains+Mono:wght@400;500&display=swap');
+
+:root {
+  --bg: #F4F3EE;
+  --surface: #FFFFFF;
+  --surface2: #EFEDE7;
+  --surface3: #E5E3DC;
+  --border: #DDDBD2;
+  --border2: #C9C7BC;
+  --text: #1C1C1F;
+  --text2: #6E6D67;
+  --text3: #A5A49C;
+  --font: 'Plus Jakarta Sans', sans-serif;
+  --mono: 'JetBrains Mono', monospace;
+  --sidebar: 248px;
+  --sh: 0 1px 4px rgba(0,0,0,0.05), 0 4px 20px rgba(0,0,0,0.04);
+  --sh-md: 0 2px 10px rgba(0,0,0,0.08), 0 8px 36px rgba(0,0,0,0.06);
+  --r: 10px; --r-lg: 14px; --r-xl: 20px;
+
+  /* Marca colors */
+  --latindash: #1A56DB; --latindash-bg: #EBF0FF; --latindash-border: #C3D2FF;
+  --tlanezi: #7C3AED;   --tlanezi-bg: #F0EBFF;   --tlanezi-border: #D4C3FF;
+  --c503: #D4380D;      --c503-bg: #FFF0EB;       --c503-border: #FFCAB5;
+  --sivara: #057A55;    --sivara-bg: #E8F8F2;      --sivara-border: #A7E3CE;
+  --rene: #B45309;      --rene-bg: #FDF5E4;        --rene-border: #F6D98A;
+  --nou: #C81E1E;       --nou-bg: #FFF1F1;         --nou-border: #FFC5C5;
+
+  /* Estado colors */
+  --sin: #6B7280;    --sin-bg: #F3F4F6;    --sin-border: #D1D5DB;
+  --proc: #1D4ED8;   --proc-bg: #EFF6FF;   --proc-border: #BFDBFE;
+  --rev: #B45309;    --rev-bg: #FFFBEB;    --rev-border: #FDE68A;
+  --corr: #C2410C;   --corr-bg: #FFF7ED;   --corr-border: #FED7AA;
+  --esp: #6D28D9;    --esp-bg: #F5F3FF;    --esp-border: #DDD6FE;
+  --done: #065F46;   --done-bg: #ECFDF5;   --done-border: #A7F3D0;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; }
+
+body {
+  font-family: var(--font);
+  background: var(--bg);
+  color: var(--text);
+  font-size: 14px;
+  -webkit-font-smoothing: antialiased;
+}
+
+.app { display: flex; height: 100vh; overflow: hidden; }
+
+/* ─────────────── SIDEBAR ─────────────── */
+.sidebar {
+  width: var(--sidebar);
+  min-width: var(--sidebar);
+  background: #1C1C1F;
+  display: flex;
+  flex-direction: column;
+  position: fixed;
+  height: 100vh;
+  z-index: 200;
+}
+
+.sidebar-top {
+  padding: 20px 16px 16px;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+
+.brand { display: flex; align-items: center; gap: 10px; margin-bottom: 16px; }
+
+.brand-icon {
+  width: 34px; height: 34px;
+  background: linear-gradient(135deg, #6366F1, #8B5CF6);
+  border-radius: 9px;
+  display: flex; align-items: center; justify-content: center;
+  color: white; font-size: 13px; font-weight: 800; letter-spacing: -0.5px;
+  flex-shrink: 0;
+}
+
+.brand-name { font-size: 13px; font-weight: 700; color: #FAFAFA; line-height: 1.2; }
+.brand-sub  { font-size: 10.5px; color: rgba(255,255,255,0.4); margin-top: 1px; }
+
+.profile-chip {
+  display: flex; align-items: center; gap: 9px;
+  padding: 8px 10px;
+  background: rgba(255,255,255,0.07);
+  border-radius: 10px;
+  border: 1px solid rgba(255,255,255,0.09);
+}
+
+.avatar {
+  width: 30px; height: 30px;
+  background: linear-gradient(135deg, #F472B6, #A78BFA);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  color: white; font-size: 11px; font-weight: 800; flex-shrink: 0;
+}
+
+.profile-name { font-size: 12.5px; font-weight: 600; color: #FAFAFA; }
+.profile-role { font-size: 10px; color: rgba(255,255,255,0.4); margin-top: 1px; }
+
+.nav { padding: 10px 10px; flex: 1; display: flex; flex-direction: column; gap: 2px; }
+
+.nav-lbl {
+  font-size: 9.5px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+  color: rgba(255,255,255,0.3); padding: 10px 10px 4px;
+}
+
+.nav-item {
+  display: flex; align-items: center; gap: 10px;
+  padding: 9px 10px; border-radius: 9px; cursor: pointer;
+  font-size: 13px; color: rgba(255,255,255,0.55); font-weight: 500;
+  transition: all 0.15s; border: none; background: none; width: 100%; text-align: left;
+}
+.nav-item:hover { background: rgba(255,255,255,0.07); color: rgba(255,255,255,0.9); }
+.nav-item.active { background: rgba(255,255,255,0.12); color: #FAFAFA; }
+
+.nav-ico { width: 18px; height: 18px; display: flex; align-items: center; justify-content: center; font-size: 15px; flex-shrink: 0; opacity: 0.7; }
+.nav-item.active .nav-ico { opacity: 1; }
+
+.nav-count {
+  margin-left: auto;
+  background: rgba(255,255,255,0.12);
+  color: rgba(255,255,255,0.7);
+  font-size: 10px; font-weight: 700;
+  padding: 2px 7px; border-radius: 20px;
+  font-family: var(--mono);
+}
+.nav-item.active .nav-count { background: rgba(255,255,255,0.2); color: white; }
+
+.sidebar-foot { padding: 10px 10px 16px; }
+
+.btn-new {
+  width: 100%; padding: 11px 14px;
+  background: linear-gradient(135deg, #6366F1, #8B5CF6);
+  color: white; border: none; border-radius: 10px;
+  font-family: var(--font); font-size: 13px; font-weight: 700;
+  cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 7px;
+  transition: all 0.15s; letter-spacing: -0.1px;
+  box-shadow: 0 2px 12px rgba(99,102,241,0.4);
+}
+.btn-new:hover { transform: translateY(-1px); box-shadow: 0 4px 20px rgba(99,102,241,0.5); }
+.btn-new:active { transform: none; }
+
+/* ─────────────── MAIN ─────────────── */
+.main { margin-left: var(--sidebar); flex: 1; display: flex; flex-direction: column; overflow: hidden; height: 100vh; }
+
+.content { flex: 1; overflow-y: auto; display: flex; flex-direction: column; }
+.module { display: none; flex-direction: column; flex: 1; }
+.module.active { display: flex; }
+
+/* ─────────────── TOPBAR ─────────────── */
+.topbar {
+  background: var(--surface); border-bottom: 1px solid var(--border);
+  padding: 0 24px; display: flex; align-items: center; justify-content: space-between;
+  height: 58px; flex-shrink: 0;
+}
+.topbar-l { display: flex; align-items: center; gap: 10px; }
+.topbar-title { font-size: 15px; font-weight: 800; letter-spacing: -0.4px; }
+.topbar-sep { color: var(--border2); }
+.topbar-sub { font-size: 12.5px; color: var(--text3); }
+.topbar-r { display: flex; gap: 8px; }
+
+.btn {
+  padding: 7px 14px; border-radius: 8px;
+  font-family: var(--font); font-size: 12.5px; font-weight: 600;
+  cursor: pointer; border: 1.5px solid var(--border);
+  background: var(--surface); color: var(--text2);
+  transition: all 0.12s;
+}
+.btn:hover { background: var(--surface2); color: var(--text); border-color: var(--border2); }
+.btn-primary { background: var(--text); color: white; border-color: var(--text); }
+.btn-primary:hover { background: #333; color: white; border-color: #333; transform: translateY(-1px); box-shadow: var(--sh); }
+.btn-danger { background: #FEF2F2; color: #DC2626; border-color: #FECACA; }
+.btn-danger:hover { background: #FEE2E2; }
+
+/* ─────────────── STATS STRIP ─────────────── */
+.stats-strip {
+  display: grid; grid-template-columns: repeat(5,1fr);
+  background: var(--surface); border-bottom: 1px solid var(--border); flex-shrink: 0;
+}
+.stat-cell {
+  padding: 13px 18px; border-right: 1px solid var(--border);
+  display: flex; align-items: center; gap: 10px;
+  transition: background 0.1s; cursor: default;
+}
+.stat-cell:last-child { border-right: none; }
+.stat-cell:hover { background: var(--surface2); }
+.stat-icon {
+  width: 34px; height: 34px; border-radius: 9px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 16px; flex-shrink: 0;
+}
+.stat-info {}
+.stat-num { font-size: 22px; font-weight: 800; font-family: var(--mono); letter-spacing: -1px; line-height: 1; }
+.stat-lbl { font-size: 10.5px; font-weight: 600; color: var(--text3); text-transform: uppercase; letter-spacing: 0.06em; margin-top: 2px; }
+
+/* ─────────────── FILTER BAR ─────────────── */
+.filter-bar {
+  background: var(--surface); border-bottom: 1px solid var(--border);
+  padding: 10px 22px; display: flex; align-items: center; gap: 10px; flex-shrink: 0; flex-wrap: wrap;
+}
+
+.filter-group { display: flex; align-items: center; gap: 6px; }
+.filter-label { font-size: 11px; font-weight: 700; color: var(--text3); text-transform: uppercase; letter-spacing: 0.07em; white-space: nowrap; }
+
+.fselect {
+  padding: 7px 12px 7px 10px;
+  border: 1.5px solid var(--border);
+  border-radius: 9px;
+  font-family: var(--font);
+  font-size: 12.5px; font-weight: 600;
+  background: var(--surface2);
+  color: var(--text);
+  cursor: pointer; outline: none;
+  transition: all 0.12s;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23A5A49C' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 9px center;
+  padding-right: 28px;
+}
+.fselect:focus, .fselect:hover { border-color: var(--border2); background-color: white; }
+
+.filter-sep { width: 1px; height: 22px; background: var(--border); margin: 0 4px; flex-shrink: 0; }
+
+.fsearch {
+  padding: 7px 12px 7px 32px;
+  border: 1.5px solid var(--border); border-radius: 9px;
+  font-family: var(--font); font-size: 12.5px;
+  background: var(--surface2); color: var(--text);
+  outline: none; transition: all 0.15s; width: 180px;
+}
+.fsearch:focus { border-color: #6366F1; background: white; width: 220px; box-shadow: 0 0 0 3px rgba(99,102,241,0.1); }
+
+.search-wrap { position: relative; margin-left: auto; }
+.search-ico { position: absolute; left: 10px; top: 50%; transform: translateY(-50%); color: var(--text3); font-size: 13px; pointer-events: none; }
+
+.view-toggle { display: flex; border: 1.5px solid var(--border); border-radius: 9px; overflow: hidden; }
+.vbtn { padding: 6px 11px; background: none; border: none; cursor: pointer; font-size: 15px; color: var(--text3); transition: all 0.12s; }
+.vbtn:hover { background: var(--surface2); color: var(--text); }
+.vbtn.active { background: var(--text); color: white; }
+
+/* ─────────────── TASK AREA ─────────────── */
+.task-area { flex: 1; overflow-y: auto; padding: 20px 22px 28px; }
+
+/* ── CARD GRID VIEW ── */
+.task-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 12px;
+}
+
+.task-card {
+  background: var(--surface);
+  border-radius: var(--r-lg);
+  border: 1.5px solid var(--border);
+  box-shadow: var(--sh);
+  overflow: hidden;
+  transition: box-shadow 0.15s, transform 0.15s;
+  display: flex; flex-direction: column;
+}
+.task-card:hover { box-shadow: var(--sh-md); transform: translateY(-2px); }
+.task-card.done-card { opacity: 0.65; }
+.task-card.done-card:hover { opacity: 0.85; }
+
+.card-color-bar { height: 4px; width: 100%; }
+
+.card-top {
+  padding: 12px 14px 10px;
+  display: flex; align-items: flex-start; justify-content: space-between; gap: 8px;
+}
+
+.card-badges { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+
+.mbadge {
+  display: inline-flex; align-items: center;
+  padding: 3px 9px; border-radius: 20px;
+  font-size: 11px; font-weight: 700; white-space: nowrap;
+  border: 1px solid transparent;
+}
+.mb-latindash { background: var(--latindash-bg); color: var(--latindash); border-color: var(--latindash-border); }
+.mb-tlanezi   { background: var(--tlanezi-bg);   color: var(--tlanezi);   border-color: var(--tlanezi-border); }
+.mb-503       { background: var(--c503-bg);       color: var(--c503);       border-color: var(--c503-border); }
+.mb-sivara    { background: var(--sivara-bg);     color: var(--sivara);     border-color: var(--sivara-border); }
+.mb-rene      { background: var(--rene-bg);       color: var(--rene);       border-color: var(--rene-border); }
+.mb-nou       { background: var(--nou-bg);        color: var(--nou);        border-color: var(--nou-border); }
+
+.pbadge {
+  display: inline-flex; align-items: center; gap: 3px;
+  padding: 3px 8px; border-radius: 20px;
+  font-size: 10.5px; font-weight: 700;
+}
+.p-alta  { background: #FFF0EB; color: #C2410C; border: 1px solid #FED7AA; }
+.p-media { background: #FFFBEB; color: #B45309; border: 1px solid #FDE68A; }
+.p-baja  { background: #ECFDF5; color: #065F46; border: 1px solid #A7F3D0; }
+
+.card-menu-btn {
+  width: 26px; height: 26px; border-radius: 7px;
+  border: 1.5px solid var(--border); background: none; cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  color: var(--text3); font-size: 15px;
+  transition: all 0.12s; flex-shrink: 0;
+}
+.card-menu-btn:hover { background: #FEE2E2; color: #DC2626; border-color: #FECACA; }
+
+.card-body { padding: 0 14px 10px; flex: 1; }
+
+.card-name {
+  font-size: 13.5px; font-weight: 700; color: var(--text);
+  line-height: 1.4; margin-bottom: 6px;
+}
+.done-card .card-name { text-decoration: line-through; color: var(--text3); }
+
+.card-meta {
+  display: flex; align-items: center; gap: 12px;
+  font-size: 11.5px; color: var(--text3); flex-wrap: wrap;
+}
+.card-meta-item { display: flex; align-items: center; gap: 4px; font-weight: 500; }
+.card-meta-ico { font-size: 12px; }
+
+.card-footer { padding: 10px 14px 12px; border-top: 1px solid var(--border); }
+
+.estado-select {
+  width: 100%;
+  padding: 6px 10px;
+  border-radius: 8px;
+  font-family: var(--font); font-size: 12px; font-weight: 700;
+  border: 1.5px solid transparent; cursor: pointer; outline: none;
+  transition: all 0.12s;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 12 12'%3E%3Cpath fill='%23888' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 8px center;
+  padding-right: 24px;
+}
+.es-sin  { background-color: var(--sin-bg);  color: var(--sin);  border-color: var(--sin-border); }
+.es-proc { background-color: var(--proc-bg); color: var(--proc); border-color: var(--proc-border); }
+.es-rev  { background-color: var(--rev-bg);  color: var(--rev);  border-color: var(--rev-border); }
+.es-corr { background-color: var(--corr-bg); color: var(--corr); border-color: var(--corr-border); }
+.es-esp  { background-color: var(--esp-bg);  color: var(--esp);  border-color: var(--esp-border); }
+.es-done { background-color: var(--done-bg); color: var(--done); border-color: var(--done-border); }
+
+.days-pill {
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 2px 8px; border-radius: 20px; font-size: 11px; font-weight: 700;
+  font-family: var(--mono);
+}
+.dp-ok     { background: #ECFDF5; color: #065F46; }
+.dp-warn   { background: #FFFBEB; color: #B45309; }
+.dp-urgent { background: #FFF7ED; color: #C2410C; }
+.dp-over   { background: #FEF2F2; color: #DC2626; }
+.dp-done   { background: #ECFDF5; color: #065F46; }
+
+/* ── LIST VIEW ── */
+.task-list { display: flex; flex-direction: column; gap: 6px; }
+
+.list-row {
+  background: var(--surface);
+  border-radius: var(--r-lg);
+  border: 1.5px solid var(--border);
+  display: grid;
+  grid-template-columns: 70px 1fr 110px 120px 120px 100px 70px 50px;
+  align-items: center;
+  padding: 0;
+  overflow: hidden;
+  box-shadow: var(--sh);
+  transition: box-shadow 0.12s, transform 0.12s;
+}
+.list-row:hover { box-shadow: var(--sh-md); transform: translateY(-1px); }
+.list-row.done-row { opacity: 0.6; }
+.list-row.done-row:hover { opacity: 0.8; }
+
+.lr-color { width: 5px; height: 100%; min-height: 54px; flex-shrink: 0; }
+.lr-cell { padding: 12px 10px; font-size: 12.5px; }
+.lr-id { font-family: var(--mono); font-size: 11px; color: var(--text3); font-weight: 500; }
+.lr-name { font-weight: 700; color: var(--text); }
+.done-row .lr-name { text-decoration: line-through; color: var(--text3); font-weight: 400; }
+.lr-del { display: flex; align-items: center; justify-content: center; padding: 0 10px; }
+
+.list-header {
+  display: grid;
+  grid-template-columns: 70px 1fr 110px 120px 120px 100px 70px 50px;
+  padding: 0 0 6px;
+  font-size: 10.5px; font-weight: 700; color: var(--text3);
+  text-transform: uppercase; letter-spacing: 0.07em;
+}
+.lh-cell { padding: 0 10px; }
+
+.delbtn {
+  width: 26px; height: 26px; border-radius: 7px;
+  border: 1.5px solid var(--border); background: none; cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  color: var(--text3); font-size: 13px; opacity: 0;
+  transition: all 0.12s;
+}
+.list-row:hover .delbtn { opacity: 1; }
+.delbtn:hover { background: #FEE2E2; color: #DC2626; border-color: #FECACA; }
+
+.lr-estado-sel {
+  width: 110px; padding: 5px 8px;
+  border-radius: 7px; font-family: var(--font); font-size: 11px; font-weight: 700;
+  border: 1.5px solid transparent; cursor: pointer; outline: none;
+  appearance: none; background-repeat: no-repeat;
+  background-position: right 6px center;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='9' height='9' viewBox='0 0 12 12'%3E%3Cpath fill='%23888' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+  padding-right: 20px;
+}
+
+.empty-state {
+  text-align: center; padding: 60px 24px; color: var(--text3);
+}
+.empty-ico { font-size: 44px; margin-bottom: 14px; }
+.empty-txt { font-size: 14px; font-weight: 500; }
+.empty-sub { font-size: 12px; margin-top: 6px; }
+
+/* ══════════════════════════════
+   PLAN GENERAL
+══════════════════════════════ */
+.plan-wrap { padding: 20px 22px 28px; }
+.plan-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px,1fr)); gap: 14px; }
+
+.plan-card {
+  background: var(--surface); border-radius: var(--r-lg);
+  border: 1.5px solid var(--border); box-shadow: var(--sh); overflow: hidden;
+  transition: box-shadow 0.15s, transform 0.15s;
+}
+.plan-card:hover { box-shadow: var(--sh-md); transform: translateY(-1px); }
+
+.plan-card-stripe { height: 5px; }
+
+.plan-card-head {
+  padding: 13px 15px 11px;
+  display: flex; align-items: center; justify-content: space-between;
+  border-bottom: 1px solid var(--border);
+}
+
+.plan-marca { font-size: 14px; font-weight: 800; letter-spacing: -0.3px; }
+.plan-head-r { display: flex; align-items: center; gap: 8px; }
+
+.plan-estado {
+  padding: 3px 9px; border-radius: 20px;
+  font-size: 11px; font-weight: 700;
+}
+
+.btn-edit-plan {
+  width: 26px; height: 26px; border-radius: 7px;
+  border: 1.5px solid var(--border); background: none; cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  color: var(--text3); font-size: 13px; transition: all 0.12s;
+}
+.btn-edit-plan:hover { background: var(--surface2); color: var(--text); border-color: var(--border2); }
+
+.plan-card-body { padding: 13px 15px; }
+
+.plan-row { display: flex; gap: 8px; margin-bottom: 9px; align-items: flex-start; font-size: 12.5px; }
+.plan-k { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text3); min-width: 54px; padding-top: 2px; flex-shrink: 0; }
+.plan-v { color: var(--text2); line-height: 1.5; }
+
+.canal-tag {
+  display: inline-block;
+  background: var(--surface2); border: 1px solid var(--border);
+  border-radius: 5px; padding: 2px 7px;
+  font-size: 10.5px; font-weight: 600; color: var(--text2);
+  margin: 1px 3px 1px 0;
+}
+
+.plan-stats {
+  display: grid; grid-template-columns: repeat(3,1fr);
+  gap: 6px; margin-top: 10px; padding-top: 10px;
+  border-top: 1px solid var(--border);
+}
+
+.pstat { text-align: center; padding: 8px 4px; background: var(--surface2); border-radius: 8px; }
+.pstat-num { font-size: 20px; font-weight: 800; font-family: var(--mono); }
+.pstat-lbl { font-size: 9.5px; color: var(--text3); font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; margin-top: 2px; }
+
+.salud-block { margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--border); }
+.salud-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 7px; }
+.salud-lbl { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text3); }
+.salud-pct { font-size: 13px; font-weight: 800; font-family: var(--mono); }
+.salud-track { height: 7px; background: var(--surface3); border-radius: 4px; overflow: hidden; }
+.salud-fill { height: 100%; border-radius: 4px; transition: width 0.7s cubic-bezier(.4,0,.2,1); }
+
+.plan-edit-panel {
+  display: none; padding: 13px 15px; background: var(--surface2);
+  border-top: 1px solid var(--border);
+}
+.plan-edit-panel.open { display: block; }
+.edit-ttl { font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.07em; color: var(--text2); margin-bottom: 10px; }
+.edit-f { margin-bottom: 8px; }
+.edit-l { font-size: 11px; font-weight: 700; color: var(--text3); margin-bottom: 4px; }
+.edit-i, .edit-s, .edit-ta {
+  width: 100%; padding: 7px 10px;
+  border: 1.5px solid var(--border); border-radius: 8px;
+  font-family: var(--font); font-size: 12.5px;
+  background: white; color: var(--text); outline: none; transition: border-color 0.12s;
+}
+.edit-i:focus, .edit-s:focus, .edit-ta:focus { border-color: #6366F1; }
+.edit-ta { resize: vertical; min-height: 48px; }
+.edit-actions { display: flex; gap: 6px; margin-top: 10px; }
+.btn-save { flex:1; padding: 8px; background: #1C1C1F; color: white; border: none; border-radius: 8px; font-family: var(--font); font-size: 12px; font-weight: 700; cursor: pointer; transition: all 0.12s; }
+.btn-save:hover { background: #333; }
+.btn-cancel { padding: 8px 12px; background: none; border: 1.5px solid var(--border); border-radius: 8px; font-family: var(--font); font-size: 12px; font-weight: 600; cursor: pointer; color: var(--text2); transition: all 0.12s; }
+.btn-cancel:hover { border-color: var(--border2); color: var(--text); }
+
+/* ══════════════════════════════
+   HORAS
+══════════════════════════════ */
+.horas-wrap { padding: 20px 22px 28px; display: flex; flex-direction: column; gap: 16px; }
+
+.horas-top { display: grid; grid-template-columns: 1fr 1.2fr; gap: 16px; }
+
+.hcard {
+  background: var(--surface); border-radius: var(--r-lg);
+  border: 1.5px solid var(--border); padding: 18px 20px; box-shadow: var(--sh);
+}
+.hcard-title { font-size: 13px; font-weight: 800; letter-spacing: -0.2px; margin-bottom: 14px; }
+
+/* Resumen por marca */
+.mrow { display: flex; align-items: center; gap: 10px; padding: 9px 0; border-bottom: 1px solid var(--border); }
+.mrow:last-child { border-bottom: none; }
+.mrow-name { font-size: 12px; font-weight: 700; width: 100px; flex-shrink: 0; }
+.mrow-bars { flex: 1; display: flex; flex-direction: column; gap: 3px; }
+.mini-brow { display: flex; align-items: center; gap: 6px; }
+.mini-lbl { font-size: 9px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text3); width: 24px; flex-shrink: 0; }
+.mini-track { flex: 1; height: 5px; background: var(--surface3); border-radius: 3px; overflow: hidden; }
+.mini-fill { height: 100%; border-radius: 3px; transition: width 0.5s; }
+.mini-val { font-family: var(--mono); font-size: 10.5px; color: var(--text2); font-weight: 500; width: 30px; text-align: right; flex-shrink: 0; }
+
+.totales-strip { display: grid; grid-template-columns: repeat(3,1fr); gap: 8px; margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--border); }
+.total-box { background: var(--surface2); border-radius: 9px; padding: 10px 12px; text-align: center; }
+.total-num { font-size: 20px; font-weight: 800; font-family: var(--mono); }
+.total-lbl { font-size: 9.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text3); margin-top: 3px; }
+
+/* Chart */
+.chart-bar-row { margin-bottom: 11px; }
+.chart-bar-row:last-child { margin-bottom: 0; }
+.chart-top-row { display: flex; justify-content: space-between; margin-bottom: 4px; }
+.chart-marca { font-size: 12px; font-weight: 700; color: var(--text2); }
+.chart-nums { font-family: var(--mono); font-size: 11px; color: var(--text3); }
+.chart-track { position: relative; height: 14px; background: var(--surface3); border-radius: 7px; overflow: hidden; }
+.chart-est-bar { position: absolute; height: 100%; background: #D1D5DB; border-radius: 7px; }
+.chart-real-bar { position: absolute; height: 100%; border-radius: 7px; }
+.chart-legend { display: flex; gap: 14px; margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--border); }
+.legend-dot { width: 10px; height: 10px; border-radius: 3px; flex-shrink: 0; }
+.legend-item { display: flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 600; color: var(--text2); }
+
+/* Registro tabla */
+.hreg-card {
+  background: var(--surface); border-radius: var(--r-lg);
+  border: 1.5px solid var(--border); overflow: hidden; box-shadow: var(--sh);
+}
+.hreg-head {
+  padding: 13px 18px; display: flex; align-items: center; justify-content: space-between;
+  background: var(--surface2); border-bottom: 1px solid var(--border);
+}
+.hreg-title { font-size: 13px; font-weight: 800; }
+.hreg-sub { font-size: 11px; color: var(--text3); margin-top: 1px; }
+
+.htable { width: 100%; border-collapse: collapse; }
+.htable th {
+  padding: 9px 14px; text-align: left;
+  font-size: 10.5px; font-weight: 700; color: var(--text3);
+  text-transform: uppercase; letter-spacing: 0.07em;
+  background: var(--surface2); border-bottom: 1px solid var(--border);
+}
+.htable td { padding: 11px 14px; border-bottom: 1px solid var(--border); font-size: 12.5px; vertical-align: middle; }
+.htable tr:last-child td { border-bottom: none; }
+.htable tr:hover td { background: #FAFAF8; }
+
+.hint-arrow { display: inline-flex; align-items: center; gap: 5px; padding: 3px 8px; background: #FFF7ED; border: 1px solid #FED7AA; border-radius: 6px; font-size: 11px; font-weight: 700; color: #C2410C; }
+
+.h-input {
+  width: 84px; padding: 6px 10px;
+  border: 1.5px solid var(--border); border-radius: 8px;
+  font-family: var(--mono); font-size: 12.5px; font-weight: 500;
+  text-align: right; outline: none;
+  transition: all 0.12s;
+  background: var(--surface2); color: var(--text);
+}
+.h-input:focus { border-color: #6366F1; background: white; box-shadow: 0 0 0 3px rgba(99,102,241,0.1); }
+
+.dev-chip {
+  display: inline-block; padding: 4px 10px; border-radius: 7px;
+  font-family: var(--mono); font-size: 11.5px; font-weight: 700; white-space: nowrap;
+}
+.dev-ok   { background: #ECFDF5; color: #065F46; border: 1px solid #A7F3D0; }
+.dev-over { background: #FEF2F2; color: #DC2626; border: 1px solid #FECACA; }
+.dev-zero { background: var(--surface2); color: var(--text3); border: 1px solid var(--border); }
+
+/* ══════════════════════════════
+   MODAL
+══════════════════════════════ */
+.overlay {
+  display: none; position: fixed; inset: 0;
+  background: rgba(0,0,0,0.45); backdrop-filter: blur(5px);
+  z-index: 999; align-items: center; justify-content: center;
+}
+.overlay.open { display: flex; }
+
+@keyframes scaleIn { from { opacity: 0; transform: scale(0.95) translateY(10px); } to { opacity: 1; transform: none; } }
+
+.modal {
+  background: var(--surface); border-radius: var(--r-xl);
+  width: 540px; max-width: 94vw; max-height: 92vh; overflow-y: auto;
+  box-shadow: 0 10px 50px rgba(0,0,0,0.2);
+  animation: scaleIn 0.2s cubic-bezier(.4,0,.2,1);
+}
+
+.modal-head {
+  padding: 22px 24px 16px; border-bottom: 1px solid var(--border);
+  display: flex; align-items: flex-start; justify-content: space-between;
+  position: sticky; top: 0; background: white; z-index: 1;
+  border-radius: var(--r-xl) var(--r-xl) 0 0;
+}
+.modal-title { font-size: 16px; font-weight: 800; letter-spacing: -0.4px; }
+.modal-step-lbl { font-size: 11.5px; color: var(--text3); margin-top: 3px; font-weight: 500; }
+
+.modal-x {
+  width: 30px; height: 30px; border-radius: 8px;
+  border: 1.5px solid var(--border); background: none; cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  color: var(--text2); font-size: 14px; transition: all 0.12s; margin-left: 12px;
+}
+.modal-x:hover { background: #FEE2E2; color: #DC2626; border-color: #FECACA; }
+
+.step-dots { display: flex; gap: 5px; margin-bottom: 20px; }
+.sdot { flex: 1; height: 3px; border-radius: 2px; background: var(--border); transition: background 0.25s; }
+.sdot.on { background: #6366F1; }
+
+.modal-body { padding: 20px 24px; }
+.modal-foot {
+  padding: 14px 24px; border-top: 1px solid var(--border);
+  display: flex; align-items: center; gap: 8px;
+  position: sticky; bottom: 0; background: white; z-index: 1;
+  border-radius: 0 0 var(--r-xl) var(--r-xl);
+}
+
+.f-sec { font-size: 10.5px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.09em; color: var(--text3); margin-bottom: 14px; padding-bottom: 8px; border-bottom: 1px solid var(--border); }
+.f-row { margin-bottom: 13px; }
+.f-lbl { display: block; font-size: 11.5px; font-weight: 700; color: var(--text2); margin-bottom: 5px; }
+.f-req { color: #EA580C; }
+.f-in, .f-sel, .f-ta {
+  width: 100%; padding: 9px 13px;
+  border: 1.5px solid var(--border); border-radius: 9px;
+  font-family: var(--font); font-size: 13.5px;
+  color: var(--text); background: var(--surface2); outline: none; transition: all 0.12s;
+}
+.f-in:focus, .f-sel:focus, .f-ta:focus { border-color: #6366F1; background: white; box-shadow: 0 0 0 3px rgba(99,102,241,0.1); }
+.f-ta { resize: vertical; min-height: 72px; }
+.f-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 11px; }
+
+/* CONFIRM */
+.confirm-box {
+  background: white; border-radius: 16px; padding: 28px 28px 22px;
+  width: 360px; max-width: 92vw; text-align: center;
+  box-shadow: 0 10px 50px rgba(0,0,0,0.2); animation: scaleIn 0.18s ease;
+}
+.confirm-ico { font-size: 38px; margin-bottom: 12px; }
+.confirm-ttl { font-size: 17px; font-weight: 800; margin-bottom: 7px; }
+.confirm-msg { font-size: 13px; color: var(--text2); margin-bottom: 22px; line-height: 1.5; }
+.confirm-btns { display: flex; gap: 8px; }
+
+/* SCROLLBAR */
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 3px; }
+</style>
+</head>
+<body>
+<div class="app">
+
+<!-- ══ SIDEBAR ══ -->
+<nav class="sidebar">
+  <div class="sidebar-top">
+    <div class="brand">
+      <div class="brand-icon">FW</div>
+      <div>
+        <div class="brand-name">Flujo de Trabajo</div>
+        <div class="brand-sub">Marketing</div>
+      </div>
+    </div>
+    <div class="profile-chip">
+      <div class="avatar">GC</div>
+      <div>
+        <div class="profile-name">Gaby Castro</div>
+        <div class="profile-role">Content &amp; Design Manager</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="nav">
+    <div class="nav-lbl">Módulos</div>
+    <button class="nav-item" onclick="goModule(&#39;flujo&#39;,this)">
+      <span class="nav-ico">▦</span> Flujo Operativo
+      <span class="nav-count" id="nb-flujo">7</span>
+    </button>
+    <button class="nav-item active" onclick="goModule(&#39;plan&#39;,this)">
+      <span class="nav-ico">◈</span> Plan General
+    </button>
+    <button class="nav-item" onclick="goModule(&#39;horas&#39;,this)">
+      <span class="nav-ico">◉</span> Control de Horas
+      <span class="nav-count" id="nb-horas">0</span>
+    </button>
+  </div>
+
+  <div class="sidebar-foot">
+    <button class="btn-new" onclick="openModal()">
+      <span style="font-size:18px;line-height:1">+</span> Nueva Tarea
+    </button>
+  </div>
+</nav>
+
+<!-- ══ MAIN ══ -->
+<main class="main">
+<div class="content">
+
+  <!-- ── FLUJO ── -->
+  <div id="mod-flujo" class="module">
+
+    <div class="topbar">
+      <div class="topbar-l">
+        <div class="topbar-title">Flujo Operativo</div>
+        <span class="topbar-sep">·</span>
+        <div class="topbar-sub">Gestión diaria de tareas</div>
+      </div>
+      <div class="topbar-r">
+        <button class="btn" onclick="exportCSV()">↓ Exportar</button>
+        <button class="btn btn-primary" onclick="openModal()">+ Nueva Tarea</button>
+      </div>
+    </div>
+
+    <!-- STATS -->
+    <div class="stats-strip">
+      <div class="stat-cell">
+        <div class="stat-icon" style="background:#F0F0FF">📋</div>
+        <div class="stat-info">
+          <div class="stat-num" id="s-total">7</div>
+          <div class="stat-lbl">Total</div>
+        </div>
+      </div>
+      <div class="stat-cell">
+        <div class="stat-icon" style="background:#EFF6FF">🔵</div>
+        <div class="stat-info">
+          <div class="stat-num" id="s-proc" style="color:#1D4ED8">1</div>
+          <div class="stat-lbl">En Proceso</div>
+        </div>
+      </div>
+      <div class="stat-cell">
+        <div class="stat-icon" style="background:#FFFBEB">🟡</div>
+        <div class="stat-info">
+          <div class="stat-num" id="s-rev" style="color:#B45309">0</div>
+          <div class="stat-lbl">En Revisión</div>
+        </div>
+      </div>
+      <div class="stat-cell">
+        <div class="stat-icon" style="background:#ECFDF5">✅</div>
+        <div class="stat-info">
+          <div class="stat-num" id="s-done" style="color:#065F46">0</div>
+          <div class="stat-lbl">Terminadas</div>
+        </div>
+      </div>
+      <div class="stat-cell">
+        <div class="stat-icon" style="background:#FEF2F2">🔴</div>
+        <div class="stat-info">
+          <div class="stat-num" id="s-venc" style="color:#DC2626">0</div>
+          <div class="stat-lbl">Vencidas</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- FILTER BAR -->
+    <div class="filter-bar">
+      <div class="filter-group">
+        <span class="filter-label">Marca</span>
+        <select class="fselect" id="f-marca" onchange="renderFlujo()">
+          <option value="">Todas las marcas</option>
+          <option>Latindash</option><option>Tlanezi</option><option>503 Cheros</option>
+          <option>Sivara Foods</option><option>Marca Rene</option><option>Nou Express</option>
+        </select>
+      </div>
+      <div class="filter-group">
+        <span class="filter-label">Estado</span>
+        <select class="fselect" id="f-estado" onchange="renderFlujo()">
+          <option value="">Todos</option>
+          <option value="sin">Sin Comenzar</option>
+          <option value="proc">En Proceso</option>
+          <option value="rev">En Revisión</option>
+          <option value="corr">En Corrección</option>
+          <option value="esp">En Espera</option>
+          <option value="done">Terminado</option>
+        </select>
+      </div>
+      <div class="filter-group">
+        <span class="filter-label">Prioridad</span>
+        <select class="fselect" id="f-prio" onchange="renderFlujo()">
+          <option value="">Todas</option>
+          <option value="alta">🔥 Alta</option>
+          <option value="media">⚡ Media</option>
+          <option value="baja">🟢 Baja</option>
+        </select>
+      </div>
+
+      <div class="filter-sep"></div>
+
+      <div class="search-wrap">
+        <span class="search-ico">⌕</span>
+        <input type="text" class="fsearch" id="f-search" placeholder="Buscar tarea..." oninput="renderFlujo()">
+      </div>
+
+      <div class="view-toggle">
+        <button class="vbtn" id="vbtn-card" onclick="setView(&#39;card&#39;)" title="Vista cards">⊞</button>
+        <button class="vbtn active" id="vbtn-list" onclick="setView(&#39;list&#39;)" title="Vista lista">☰</button>
+      </div>
+    </div>
+
+    <!-- TASKS -->
+    <div class="task-area" id="task-area"><div class="list-header">
+    <div class="lh-cell">ID</div>
+    <div class="lh-cell">Tarea</div>
+    <div class="lh-cell">Estado</div>
+    <div class="lh-cell">Marca</div>
+    <div class="lh-cell">Prioridad</div>
+    <div class="lh-cell">Días</div>
+    <div class="lh-cell">H.Est</div>
+    <div class="lh-cell"></div>
+  </div><div class="task-list"><div class="list-row ">
+      <div class="lr-cell lr-id" style="padding-left:14px">T009</div>
+      <div class="lr-cell lr-name">Brand Book</div>
+      <div class="lr-cell">
+        <select class="lr-estado-sel es-corr" onchange="changeEstado(&#39;T009&#39;,this)" style="width:128px">
+          <option value="sin">⚪ Sin Comenzar</option><option value="proc">🔵 En Proceso</option><option value="rev">🟡 En Revisión</option><option value="corr" selected="">🟠 En Corrección</option><option value="esp">🟣 En Espera</option><option value="done">✅ Terminado</option>
+        </select>
+      </div>
+      <div class="lr-cell"><span class="mbadge mb-latindash">Latindash</span></div>
+      <div class="lr-cell"><span class="pbadge p-alta">🔥 Alta</span></div>
+      <div class="lr-cell"><span class="days-pill dp-urgent">1d</span></div>
+      <div class="lr-cell" style="font-family:var(--mono);font-size:11.5px;color:var(--text3)">4h</div>
+      <div class="lr-del"><button class="delbtn" onclick="askDelete(&#39;T009&#39;)">✕</button></div>
+    </div><div class="list-row ">
+      <div class="lr-cell lr-id" style="padding-left:14px">T010</div>
+      <div class="lr-cell lr-name">Etiquetas empaque</div>
+      <div class="lr-cell">
+        <select class="lr-estado-sel es-esp" onchange="changeEstado(&#39;T010&#39;,this)" style="width:128px">
+          <option value="sin">⚪ Sin Comenzar</option><option value="proc">🔵 En Proceso</option><option value="rev">🟡 En Revisión</option><option value="corr">🟠 En Corrección</option><option value="esp" selected="">🟣 En Espera</option><option value="done">✅ Terminado</option>
+        </select>
+      </div>
+      <div class="lr-cell"><span class="mbadge mb-tlanezi">Tlanezi</span></div>
+      <div class="lr-cell"><span class="pbadge p-alta">🔥 Alta</span></div>
+      <div class="lr-cell"><span class="days-pill dp-urgent">1d</span></div>
+      <div class="lr-cell" style="font-family:var(--mono);font-size:11.5px;color:var(--text3)">6h</div>
+      <div class="lr-del"><button class="delbtn" onclick="askDelete(&#39;T010&#39;)">✕</button></div>
+    </div><div class="list-row ">
+      <div class="lr-cell lr-id" style="padding-left:14px">T011</div>
+      <div class="lr-cell lr-name">Brand Book</div>
+      <div class="lr-cell">
+        <select class="lr-estado-sel es-sin" onchange="changeEstado(&#39;T011&#39;,this)" style="width:128px">
+          <option value="sin" selected="">⚪ Sin Comenzar</option><option value="proc">🔵 En Proceso</option><option value="rev">🟡 En Revisión</option><option value="corr">🟠 En Corrección</option><option value="esp">🟣 En Espera</option><option value="done">✅ Terminado</option>
+        </select>
+      </div>
+      <div class="lr-cell"><span class="mbadge mb-tlanezi">Tlanezi</span></div>
+      <div class="lr-cell"><span class="pbadge p-media">⚡ Media</span></div>
+      <div class="lr-cell"><span class="days-pill dp-urgent">1d</span></div>
+      <div class="lr-cell" style="font-family:var(--mono);font-size:11.5px;color:var(--text3)">3.5h</div>
+      <div class="lr-del"><button class="delbtn" onclick="askDelete(&#39;T011&#39;)">✕</button></div>
+    </div><div class="list-row ">
+      <div class="lr-cell lr-id" style="padding-left:14px">T012</div>
+      <div class="lr-cell lr-name">Brand Book</div>
+      <div class="lr-cell">
+        <select class="lr-estado-sel es-sin" onchange="changeEstado(&#39;T012&#39;,this)" style="width:128px">
+          <option value="sin" selected="">⚪ Sin Comenzar</option><option value="proc">🔵 En Proceso</option><option value="rev">🟡 En Revisión</option><option value="corr">🟠 En Corrección</option><option value="esp">🟣 En Espera</option><option value="done">✅ Terminado</option>
+        </select>
+      </div>
+      <div class="lr-cell"><span class="mbadge mb-503">503 Cheros</span></div>
+      <div class="lr-cell"><span class="pbadge p-media">⚡ Media</span></div>
+      <div class="lr-cell"><span class="days-pill dp-warn">4d</span></div>
+      <div class="lr-cell" style="font-family:var(--mono);font-size:11.5px;color:var(--text3)">3.5h</div>
+      <div class="lr-del"><button class="delbtn" onclick="askDelete(&#39;T012&#39;)">✕</button></div>
+    </div><div class="list-row ">
+      <div class="lr-cell lr-id" style="padding-left:14px">T013</div>
+      <div class="lr-cell lr-name">Diseño de web</div>
+      <div class="lr-cell">
+        <select class="lr-estado-sel es-sin" onchange="changeEstado(&#39;T013&#39;,this)" style="width:128px">
+          <option value="sin" selected="">⚪ Sin Comenzar</option><option value="proc">🔵 En Proceso</option><option value="rev">🟡 En Revisión</option><option value="corr">🟠 En Corrección</option><option value="esp">🟣 En Espera</option><option value="done">✅ Terminado</option>
+        </select>
+      </div>
+      <div class="lr-cell"><span class="mbadge mb-latindash">Latindash</span></div>
+      <div class="lr-cell"><span class="pbadge p-media">⚡ Media</span></div>
+      <div class="lr-cell"><span class="days-pill dp-ok">6d</span></div>
+      <div class="lr-cell" style="font-family:var(--mono);font-size:11.5px;color:var(--text3)">4h</div>
+      <div class="lr-del"><button class="delbtn" onclick="askDelete(&#39;T013&#39;)">✕</button></div>
+    </div><div class="list-row ">
+      <div class="lr-cell lr-id" style="padding-left:14px">T015</div>
+      <div class="lr-cell lr-name">Propuesta de LOGO</div>
+      <div class="lr-cell">
+        <select class="lr-estado-sel es-sin" onchange="changeEstado(&#39;T015&#39;,this)" style="width:128px">
+          <option value="sin" selected="">⚪ Sin Comenzar</option><option value="proc">🔵 En Proceso</option><option value="rev">🟡 En Revisión</option><option value="corr">🟠 En Corrección</option><option value="esp">🟣 En Espera</option><option value="done">✅ Terminado</option>
+        </select>
+      </div>
+      <div class="lr-cell"><span class="mbadge mb-sivara">Sivara Foods</span></div>
+      <div class="lr-cell"><span class="pbadge p-media">⚡ Media</span></div>
+      <div class="lr-cell"><span class="days-pill dp-ok">6d</span></div>
+      <div class="lr-cell" style="font-family:var(--mono);font-size:11.5px;color:var(--text3)">3h</div>
+      <div class="lr-del"><button class="delbtn" onclick="askDelete(&#39;T015&#39;)">✕</button></div>
+    </div><div class="list-row ">
+      <div class="lr-cell lr-id" style="padding-left:14px">T016</div>
+      <div class="lr-cell lr-name">Experiencia Oficina</div>
+      <div class="lr-cell">
+        <select class="lr-estado-sel es-proc" onchange="changeEstado(&#39;T016&#39;,this)" style="width:128px">
+          <option value="sin" selected="">⚪ Sin Comenzar</option><option value="proc">🔵 En Proceso</option><option value="rev">🟡 En Revisión</option><option value="corr">🟠 En Corrección</option><option value="esp">🟣 En Espera</option><option value="done">✅ Terminado</option>
+        </select>
+      </div>
+      <div class="lr-cell"><span class="mbadge mb-nou">Nou Express</span></div>
+      <div class="lr-cell"><span class="pbadge p-media">⚡ Media</span></div>
+      <div class="lr-cell"><span class="days-pill dp-urgent">Hoy!</span></div>
+      <div class="lr-cell" style="font-family:var(--mono);font-size:11.5px;color:var(--text3)">2h</div>
+      <div class="lr-del"><button class="delbtn" onclick="askDelete(&#39;T016&#39;)">✕</button></div>
+    </div></div></div>
+  </div>
+
+  <!-- ── PLAN ── -->
+  <div id="mod-plan" class="module active">
+    <div class="topbar">
+      <div class="topbar-l">
+        <div class="topbar-title">Plan General</div>
+        <span class="topbar-sep">·</span>
+        <div class="topbar-sub">Vista estratégica por marca</div>
+      </div>
+    </div>
+    <div class="plan-wrap">
+      <div class="plan-grid" id="plan-grid"><div class="plan-card" id="pc-latindash">
+      <div class="plan-card-stripe" style="background:#1A56DB"></div>
+      <div class="plan-card-head">
+        <div class="plan-marca" style="color:#1A56DB">Latindash</div>
+        <div class="plan-head-r">
+          <span class="plan-estado" style="background:#FEE2E2;color:#B91C1C">Sin brandbook</span>
+          <button class="btn-edit-plan" onclick="togglePlanEdit(&#39;latindash&#39;)" title="Editar">✎</button>
+        </div>
+      </div>
+      <div class="plan-card-body" id="pcb-latindash">
+        <div class="plan-row">
+          <span class="plan-k">Tareas</span>
+          <span class="plan-v">Web diseño, redes, pauta Nokal</span>
+        </div>
+        <div class="plan-row">
+          <span class="plan-k">Canales</span>
+          <div><span class="canal-tag">TikTok</span><span class="canal-tag">Facebook</span><span class="canal-tag">Instagram</span></div>
+        </div>
+        <div class="plan-row">
+          <span class="plan-k">Notas</span>
+          <span class="plan-v">Artes actuales solo Nokal</span>
+        </div>
+        <div class="plan-stats">
+          <div class="pstat"><div class="pstat-num">2</div><div class="pstat-lbl">Total</div></div>
+          <div class="pstat"><div class="pstat-num" style="color:#D97706">2</div><div class="pstat-lbl">Activas</div></div>
+          <div class="pstat"><div class="pstat-num" style="color:#059669">0</div><div class="pstat-lbl">Listas</div></div>
+        </div>
+        <div class="salud-block">
+          <div class="salud-head">
+            <span class="salud-lbl">Salud operativa</span>
+            <span class="salud-pct" style="color:#D97706">72%</span>
+          </div>
+          <div class="salud-track"><div class="salud-fill" style="width:72%;background:#D97706"></div></div>
+        </div>
+      </div>
+      <div class="plan-edit-panel" id="pep-latindash">
+        <div class="edit-ttl">✎ Editar Latindash</div>
+        <div class="edit-f">
+          <div class="edit-l">Estado actual</div>
+          <select class="edit-s" id="pe-est-latindash">
+            <option selected="">Sin brandbook</option><option>En desarrollo</option><option>Rebranding</option><option>Nueva marca</option><option>Personal</option>
+          </select>
+        </div>
+        <div class="edit-f">
+          <div class="edit-l">Tareas clave</div>
+          <input class="edit-i" id="pe-tar-latindash" value="Web diseño, redes, pauta Nokal">
+        </div>
+        <div class="edit-f">
+          <div class="edit-l">Canales (separados por coma)</div>
+          <input class="edit-i" id="pe-can-latindash" value="TikTok, Facebook, Instagram">
+        </div>
+        <div class="edit-f">
+          <div class="edit-l">Notas</div>
+          <textarea class="edit-ta" id="pe-not-latindash">Artes actuales solo Nokal</textarea>
+        </div>
+        <div class="edit-actions">
+          <button class="btn-cancel" onclick="togglePlanEdit(&#39;latindash&#39;)">Cancelar</button>
+          <button class="btn-save" onclick="savePlanEdit(&#39;Latindash&#39;,&#39;latindash&#39;)">Guardar</button>
+        </div>
+      </div>
+    </div><div class="plan-card" id="pc-tlanezi">
+      <div class="plan-card-stripe" style="background:#7C3AED"></div>
+      <div class="plan-card-head">
+        <div class="plan-marca" style="color:#7C3AED">Tlanezi</div>
+        <div class="plan-head-r">
+          <span class="plan-estado" style="background:#DBEAFE;color:#1D4ED8">En desarrollo</span>
+          <button class="btn-edit-plan" onclick="togglePlanEdit(&#39;tlanezi&#39;)" title="Editar">✎</button>
+        </div>
+      </div>
+      <div class="plan-card-body" id="pcb-tlanezi">
+        <div class="plan-row">
+          <span class="plan-k">Tareas</span>
+          <span class="plan-v">Branding, empaque, redes, website</span>
+        </div>
+        <div class="plan-row">
+          <span class="plan-k">Canales</span>
+          <div><span class="canal-tag">Instagram</span><span class="canal-tag">Web</span></div>
+        </div>
+        <div class="plan-row">
+          <span class="plan-k">Notas</span>
+          <span class="plan-v">Premium, minimalista, posible USA</span>
+        </div>
+        <div class="plan-stats">
+          <div class="pstat"><div class="pstat-num">2</div><div class="pstat-lbl">Total</div></div>
+          <div class="pstat"><div class="pstat-num" style="color:#D97706">2</div><div class="pstat-lbl">Activas</div></div>
+          <div class="pstat"><div class="pstat-num" style="color:#059669">0</div><div class="pstat-lbl">Listas</div></div>
+        </div>
+        <div class="salud-block">
+          <div class="salud-head">
+            <span class="salud-lbl">Salud operativa</span>
+            <span class="salud-pct" style="color:#D97706">72%</span>
+          </div>
+          <div class="salud-track"><div class="salud-fill" style="width:72%;background:#D97706"></div></div>
+        </div>
+      </div>
+      <div class="plan-edit-panel" id="pep-tlanezi">
+        <div class="edit-ttl">✎ Editar Tlanezi</div>
+        <div class="edit-f">
+          <div class="edit-l">Estado actual</div>
+          <select class="edit-s" id="pe-est-tlanezi">
+            <option>Sin brandbook</option><option selected="">En desarrollo</option><option>Rebranding</option><option>Nueva marca</option><option>Personal</option>
+          </select>
+        </div>
+        <div class="edit-f">
+          <div class="edit-l">Tareas clave</div>
+          <input class="edit-i" id="pe-tar-tlanezi" value="Branding, empaque, redes, website">
+        </div>
+        <div class="edit-f">
+          <div class="edit-l">Canales (separados por coma)</div>
+          <input class="edit-i" id="pe-can-tlanezi" value="Instagram, Web">
+        </div>
+        <div class="edit-f">
+          <div class="edit-l">Notas</div>
+          <textarea class="edit-ta" id="pe-not-tlanezi">Premium, minimalista, posible USA</textarea>
+        </div>
+        <div class="edit-actions">
+          <button class="btn-cancel" onclick="togglePlanEdit(&#39;tlanezi&#39;)">Cancelar</button>
+          <button class="btn-save" onclick="savePlanEdit(&#39;Tlanezi&#39;,&#39;tlanezi&#39;)">Guardar</button>
+        </div>
+      </div>
+    </div><div class="plan-card" id="pc-503-cheros">
+      <div class="plan-card-stripe" style="background:#D4380D"></div>
+      <div class="plan-card-head">
+        <div class="plan-marca" style="color:#D4380D">503 Cheros</div>
+        <div class="plan-head-r">
+          <span class="plan-estado" style="background:#FFEDD5;color:#C2410C">Rebranding</span>
+          <button class="btn-edit-plan" onclick="togglePlanEdit(&#39;503-cheros&#39;)" title="Editar">✎</button>
+        </div>
+      </div>
+      <div class="plan-card-body" id="pcb-503-cheros">
+        <div class="plan-row">
+          <span class="plan-k">Tareas</span>
+          <span class="plan-v">Nuevo brandbook, redes, identidad</span>
+        </div>
+        <div class="plan-row">
+          <span class="plan-k">Canales</span>
+          <div><span class="canal-tag">Instagram</span><span class="canal-tag">Web</span></div>
+        </div>
+        <div class="plan-row">
+          <span class="plan-k">Notas</span>
+          <span class="plan-v">Orgullo salvadoreño</span>
+        </div>
+        <div class="plan-stats">
+          <div class="pstat"><div class="pstat-num">1</div><div class="pstat-lbl">Total</div></div>
+          <div class="pstat"><div class="pstat-num" style="color:#D97706">1</div><div class="pstat-lbl">Activas</div></div>
+          <div class="pstat"><div class="pstat-num" style="color:#059669">0</div><div class="pstat-lbl">Listas</div></div>
+        </div>
+        <div class="salud-block">
+          <div class="salud-head">
+            <span class="salud-lbl">Salud operativa</span>
+            <span class="salud-pct" style="color:#059669">86%</span>
+          </div>
+          <div class="salud-track"><div class="salud-fill" style="width:86%;background:#059669"></div></div>
+        </div>
+      </div>
+      <div class="plan-edit-panel" id="pep-503-cheros">
+        <div class="edit-ttl">✎ Editar 503 Cheros</div>
+        <div class="edit-f">
+          <div class="edit-l">Estado actual</div>
+          <select class="edit-s" id="pe-est-503-cheros">
+            <option>Sin brandbook</option><option>En desarrollo</option><option selected="">Rebranding</option><option>Nueva marca</option><option>Personal</option>
+          </select>
+        </div>
+        <div class="edit-f">
+          <div class="edit-l">Tareas clave</div>
+          <input class="edit-i" id="pe-tar-503-cheros" value="Nuevo brandbook, redes, identidad">
+        </div>
+        <div class="edit-f">
+          <div class="edit-l">Canales (separados por coma)</div>
+          <input class="edit-i" id="pe-can-503-cheros" value="Instagram, Web">
+        </div>
+        <div class="edit-f">
+          <div class="edit-l">Notas</div>
+          <textarea class="edit-ta" id="pe-not-503-cheros">Orgullo salvadoreño</textarea>
+        </div>
+        <div class="edit-actions">
+          <button class="btn-cancel" onclick="togglePlanEdit(&#39;503-cheros&#39;)">Cancelar</button>
+          <button class="btn-save" onclick="savePlanEdit(&#39;503 Cheros&#39;,&#39;503-cheros&#39;)">Guardar</button>
+        </div>
+      </div>
+    </div><div class="plan-card" id="pc-sivara-foods">
+      <div class="plan-card-stripe" style="background:#057A55"></div>
+      <div class="plan-card-head">
+        <div class="plan-marca" style="color:#057A55">Sivara Foods</div>
+        <div class="plan-head-r">
+          <span class="plan-estado" style="background:#D1FAE5;color:#065F46">Nueva marca</span>
+          <button class="btn-edit-plan" onclick="togglePlanEdit(&#39;sivara-foods&#39;)" title="Editar">✎</button>
+        </div>
+      </div>
+      <div class="plan-card-body" id="pcb-sivara-foods">
+        <div class="plan-row">
+          <span class="plan-k">Tareas</span>
+          <span class="plan-v">Propuesta logo, branding</span>
+        </div>
+        <div class="plan-row">
+          <span class="plan-k">Canales</span>
+          <div><span class="canal-tag">Pendiente</span></div>
+        </div>
+        <div class="plan-row">
+          <span class="plan-k">Notas</span>
+          <span class="plan-v">Juanita enviará referencias</span>
+        </div>
+        <div class="plan-stats">
+          <div class="pstat"><div class="pstat-num">1</div><div class="pstat-lbl">Total</div></div>
+          <div class="pstat"><div class="pstat-num" style="color:#D97706">1</div><div class="pstat-lbl">Activas</div></div>
+          <div class="pstat"><div class="pstat-num" style="color:#059669">0</div><div class="pstat-lbl">Listas</div></div>
+        </div>
+        <div class="salud-block">
+          <div class="salud-head">
+            <span class="salud-lbl">Salud operativa</span>
+            <span class="salud-pct" style="color:#059669">86%</span>
+          </div>
+          <div class="salud-track"><div class="salud-fill" style="width:86%;background:#059669"></div></div>
+        </div>
+      </div>
+      <div class="plan-edit-panel" id="pep-sivara-foods">
+        <div class="edit-ttl">✎ Editar Sivara Foods</div>
+        <div class="edit-f">
+          <div class="edit-l">Estado actual</div>
+          <select class="edit-s" id="pe-est-sivara-foods">
+            <option>Sin brandbook</option><option>En desarrollo</option><option>Rebranding</option><option selected="">Nueva marca</option><option>Personal</option>
+          </select>
+        </div>
+        <div class="edit-f">
+          <div class="edit-l">Tareas clave</div>
+          <input class="edit-i" id="pe-tar-sivara-foods" value="Propuesta logo, branding">
+        </div>
+        <div class="edit-f">
+          <div class="edit-l">Canales (separados por coma)</div>
+          <input class="edit-i" id="pe-can-sivara-foods" value="Pendiente">
+        </div>
+        <div class="edit-f">
+          <div class="edit-l">Notas</div>
+          <textarea class="edit-ta" id="pe-not-sivara-foods">Juanita enviará referencias</textarea>
+        </div>
+        <div class="edit-actions">
+          <button class="btn-cancel" onclick="togglePlanEdit(&#39;sivara-foods&#39;)">Cancelar</button>
+          <button class="btn-save" onclick="savePlanEdit(&#39;Sivara Foods&#39;,&#39;sivara-foods&#39;)">Guardar</button>
+        </div>
+      </div>
+    </div><div class="plan-card" id="pc-marca-rene">
+      <div class="plan-card-stripe" style="background:#B45309"></div>
+      <div class="plan-card-head">
+        <div class="plan-marca" style="color:#B45309">Marca Rene</div>
+        <div class="plan-head-r">
+          <span class="plan-estado" style="background:#FEF3C7;color:#92400E">Personal</span>
+          <button class="btn-edit-plan" onclick="togglePlanEdit(&#39;marca-rene&#39;)" title="Editar">✎</button>
+        </div>
+      </div>
+      <div class="plan-card-body" id="pcb-marca-rene">
+        <div class="plan-row">
+          <span class="plan-k">Tareas</span>
+          <span class="plan-v">Definir estrategia personal</span>
+        </div>
+        <div class="plan-row">
+          <span class="plan-k">Canales</span>
+          <div><span class="canal-tag">LinkedIn</span><span class="canal-tag">IG</span></div>
+        </div>
+        <div class="plan-row">
+          <span class="plan-k">Notas</span>
+          <span class="plan-v">Marca personal</span>
+        </div>
+        <div class="plan-stats">
+          <div class="pstat"><div class="pstat-num">0</div><div class="pstat-lbl">Total</div></div>
+          <div class="pstat"><div class="pstat-num" style="color:#D97706">0</div><div class="pstat-lbl">Activas</div></div>
+          <div class="pstat"><div class="pstat-num" style="color:#059669">0</div><div class="pstat-lbl">Listas</div></div>
+        </div>
+        <div class="salud-block">
+          <div class="salud-head">
+            <span class="salud-lbl">Salud operativa</span>
+            <span class="salud-pct" style="color:#059669">100%</span>
+          </div>
+          <div class="salud-track"><div class="salud-fill" style="width:100%;background:#059669"></div></div>
+        </div>
+      </div>
+      <div class="plan-edit-panel" id="pep-marca-rene">
+        <div class="edit-ttl">✎ Editar Marca Rene</div>
+        <div class="edit-f">
+          <div class="edit-l">Estado actual</div>
+          <select class="edit-s" id="pe-est-marca-rene">
+            <option>Sin brandbook</option><option>En desarrollo</option><option>Rebranding</option><option>Nueva marca</option><option selected="">Personal</option>
+          </select>
+        </div>
+        <div class="edit-f">
+          <div class="edit-l">Tareas clave</div>
+          <input class="edit-i" id="pe-tar-marca-rene" value="Definir estrategia personal">
+        </div>
+        <div class="edit-f">
+          <div class="edit-l">Canales (separados por coma)</div>
+          <input class="edit-i" id="pe-can-marca-rene" value="LinkedIn, IG">
+        </div>
+        <div class="edit-f">
+          <div class="edit-l">Notas</div>
+          <textarea class="edit-ta" id="pe-not-marca-rene">Marca personal</textarea>
+        </div>
+        <div class="edit-actions">
+          <button class="btn-cancel" onclick="togglePlanEdit(&#39;marca-rene&#39;)">Cancelar</button>
+          <button class="btn-save" onclick="savePlanEdit(&#39;Marca Rene&#39;,&#39;marca-rene&#39;)">Guardar</button>
+        </div>
+      </div>
+    </div><div class="plan-card" id="pc-nou-express">
+      <div class="plan-card-stripe" style="background:#C81E1E"></div>
+      <div class="plan-card-head">
+        <div class="plan-marca" style="color:#C81E1E">Nou Express</div>
+        <div class="plan-head-r">
+          <span class="plan-estado" style="background:#FFEDD5;color:#C2410C">Rebranding</span>
+          <button class="btn-edit-plan" onclick="togglePlanEdit(&#39;nou-express&#39;)" title="Editar">✎</button>
+        </div>
+      </div>
+      <div class="plan-card-body" id="pcb-nou-express">
+        <div class="plan-row">
+          <span class="plan-k">Tareas</span>
+          <span class="plan-v">Rebranding + LinkedIn</span>
+        </div>
+        <div class="plan-row">
+          <span class="plan-k">Canales</span>
+          <div><span class="canal-tag">LinkedIn</span></div>
+        </div>
+        <div class="plan-row">
+          <span class="plan-k">Notas</span>
+          <span class="plan-v">Logística</span>
+        </div>
+        <div class="plan-stats">
+          <div class="pstat"><div class="pstat-num">1</div><div class="pstat-lbl">Total</div></div>
+          <div class="pstat"><div class="pstat-num" style="color:#D97706">1</div><div class="pstat-lbl">Activas</div></div>
+          <div class="pstat"><div class="pstat-num" style="color:#059669">0</div><div class="pstat-lbl">Listas</div></div>
+        </div>
+        <div class="salud-block">
+          <div class="salud-head">
+            <span class="salud-lbl">Salud operativa</span>
+            <span class="salud-pct" style="color:#059669">86%</span>
+          </div>
+          <div class="salud-track"><div class="salud-fill" style="width:86%;background:#059669"></div></div>
+        </div>
+      </div>
+      <div class="plan-edit-panel" id="pep-nou-express">
+        <div class="edit-ttl">✎ Editar Nou Express</div>
+        <div class="edit-f">
+          <div class="edit-l">Estado actual</div>
+          <select class="edit-s" id="pe-est-nou-express">
+            <option>Sin brandbook</option><option>En desarrollo</option><option selected="">Rebranding</option><option>Nueva marca</option><option>Personal</option>
+          </select>
+        </div>
+        <div class="edit-f">
+          <div class="edit-l">Tareas clave</div>
+          <input class="edit-i" id="pe-tar-nou-express" value="Rebranding + LinkedIn">
+        </div>
+        <div class="edit-f">
+          <div class="edit-l">Canales (separados por coma)</div>
+          <input class="edit-i" id="pe-can-nou-express" value="LinkedIn">
+        </div>
+        <div class="edit-f">
+          <div class="edit-l">Notas</div>
+          <textarea class="edit-ta" id="pe-not-nou-express">Logística</textarea>
+        </div>
+        <div class="edit-actions">
+          <button class="btn-cancel" onclick="togglePlanEdit(&#39;nou-express&#39;)">Cancelar</button>
+          <button class="btn-save" onclick="savePlanEdit(&#39;Nou Express&#39;,&#39;nou-express&#39;)">Guardar</button>
+        </div>
+      </div>
+    </div></div>
+    </div>
+  </div>
+
+  <!-- ── HORAS ── -->
+  <div id="mod-horas" class="module">
+    <div class="topbar">
+      <div class="topbar-l">
+        <div class="topbar-title">Control de Horas</div>
+        <span class="topbar-sep">·</span>
+        <div class="topbar-sub">Solo tareas terminadas</div>
+      </div>
+    </div>
+    <div class="horas-wrap">
+      <div class="horas-top">
+        <div class="hcard">
+          <div class="hcard-title">Resumen por marca</div>
+          <div id="h-marcas"><div class="mrow">
+      <div class="mrow-name" style="color:#1A56DB">Latindash</div>
+      <div class="mrow-bars">
+        <div class="mini-brow">
+          <span class="mini-lbl">Est</span>
+          <div class="mini-track"><div class="mini-fill" style="width:80%;background:#D1D5DB"></div></div>
+          <span class="mini-val">2.0h</span>
+        </div>
+        <div class="mini-brow">
+          <span class="mini-lbl">Real</span>
+          <div class="mini-track"><div class="mini-fill" style="width:100%;background:#DC2626"></div></div>
+          <span class="mini-val" style="color:#DC2626;font-weight:700">2.5h</span>
+        </div>
+      </div>
+    </div></div>
+          <div class="totales-strip" id="h-totales">
+    <div class="total-box"><div class="total-num">2.0h</div><div class="total-lbl">Estimadas</div></div>
+    <div class="total-box"><div class="total-num" style="color:#DC2626">2.5h</div><div class="total-lbl">Reales</div></div>
+    <div class="total-box"><div class="total-num" style="color:#DC2626">+0.5h</div><div class="total-lbl">Desviación</div></div></div>
+        </div>
+        <div class="hcard">
+          <div class="hcard-title">Estimadas vs. Reales</div>
+          <div id="h-chart"><div class="chart-bar-row">
+      <div class="chart-top-row">
+        <span class="chart-marca">Latindash</span>
+        <span class="chart-nums">2.0h est · <span style="color:#DC2626;font-weight:700">2.5h real</span></span>
+      </div>
+      <div class="chart-track">
+        <div class="chart-est-bar" style="width:80%"></div>
+        <div class="chart-real-bar" style="width:100%;background:#DC262688"></div>
+      </div>
+    </div></div>
+          <div class="chart-legend">
+            <div class="legend-item"><div class="legend-dot" style="background:#D1D5DB"></div>Estimadas</div>
+            <div class="legend-item"><div class="legend-dot" style="background:#059669"></div>Reales (ok)</div>
+            <div class="legend-item"><div class="legend-dot" style="background:#DC2626"></div>Reales (exceso)</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hreg-card">
+        <div class="hreg-head">
+          <div>
+            <div class="hreg-title">Registro de horas reales</div>
+            <div class="hreg-sub">Ingresa cuánto tiempo tomó cada tarea completada</div>
+          </div>
+          <span class="hint-arrow">← Edita aquí</span>
+        </div>
+        <table class="htable">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Tarea</th>
+              <th>Marca</th>
+              <th>H. Estimadas</th>
+              <th>H. Reales</th>
+              <th>Resultado</th>
+            </tr>
+          </thead>
+          <tbody id="h-tbody"><tr>
+      <td style="font-family:var(--mono);font-size:11px;color:var(--text3)">T006</td>
+      <td style="font-weight:700;max-width:180px">Campaña ads Facebook Latindash</td>
+      <td><span class="mbadge mb-latindash">Latindash</span></td>
+      <td style="font-family:var(--mono);font-size:12px;color:var(--text3)">2.0h</td>
+      <td>
+        <input type="number" class="h-input" value="2.5" min="0" step="0.5" placeholder="0.0" oninput="setHReal(&#39;T006&#39;,this.value)">
+      </td>
+      <td><span class="dev-chip dev-over">+0.5h extra</span></td>
+    </tr></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /content -->
+</main>
+</div><!-- /app -->
+
+<!-- ══ MODAL NUEVA TAREA ══ -->
+<div class="overlay" id="ov-modal" onclick="ovClick(event,&#39;ov-modal&#39;,closeModal)">
+  <div class="modal">
+    <div class="modal-head">
+      <div>
+        <div class="modal-title">Nueva Tarea</div>
+        <div class="modal-step-lbl" id="m-lbl">Paso 3 de 3 — Planificación</div>
+      </div>
+      <button class="modal-x" onclick="closeModal()">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="step-dots">
+        <div class="sdot on" id="sd1"></div>
+        <div class="sdot on" id="sd2"></div>
+        <div class="sdot on" id="sd3"></div>
+      </div>
+
+      <div id="sp1" style="display: none;">
+        <div class="f-sec">Identidad del entregable</div>
+        <div class="f-row">
+          <label class="f-lbl">Nombre del entregable <span class="f-req">*</span></label>
+          <input class="f-in" id="fn" placeholder="Ej: Carrusel promoción mayo Latindash">
+        </div>
+        <div class="f-grid">
+          <div class="f-row">
+            <label class="f-lbl">Marca <span class="f-req">*</span></label>
+            <select class="f-sel" id="fm">
+              <option value="">Seleccionar...</option>
+              <option>Latindash</option><option>Tlanezi</option><option>503 Cheros</option>
+              <option>Sivara Foods</option><option>Marca Rene</option><option>Nou Express</option>
+            </select>
+          </div>
+          <div class="f-row">
+            <label class="f-lbl">Solicitante</label>
+            <input class="f-in" id="fsol" placeholder="Nombre...">
+          </div>
+        </div>
+        <div class="f-grid">
+          <div class="f-row">
+            <label class="f-lbl">Rol responsable <span class="f-req">*</span></label>
+            <select class="f-sel" id="frol">
+              <option value="">Seleccionar...</option>
+              <option>Diseño</option><option>Content Management</option>
+              <option>Marketing</option><option>Estrategia</option><option>Social Media</option>
+            </select>
+          </div>
+          <div class="f-row">
+            <label class="f-lbl">Prioridad <span class="f-req">*</span></label>
+            <select class="f-sel" id="fprio">
+              <option value="">Seleccionar...</option>
+              <option value="alta">🔥 Alta</option>
+              <option value="media">⚡ Media</option>
+              <option value="baja">🟢 Baja</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div id="sp2" style="display: none;">
+        <div class="f-sec">Especificaciones del asset</div>
+        <div class="f-grid">
+          <div class="f-row">
+            <label class="f-lbl">Tipo de asset <span class="f-req">*</span></label>
+            <select class="f-sel" id="fasset">
+              <option value="">Seleccionar...</option>
+              <option>Post Estático</option><option>Video / Reel</option><option>Story</option>
+              <option>Blog Post</option><option>Newsletter</option><option>Landing Page</option>
+              <option>Ad Creativo</option><option>Flyer</option><option>Presentación</option><option>Otro</option>
+            </select>
+          </div>
+          <div class="f-row">
+            <label class="f-lbl">Plataforma <span class="f-req">*</span></label>
+            <select class="f-sel" id="fplat">
+              <option value="">Seleccionar...</option>
+              <option>Instagram</option><option>LinkedIn</option><option>Facebook</option>
+              <option>TikTok</option><option>Web</option><option>Email</option><option>Impreso</option><option>Interno</option>
+            </select>
+          </div>
+        </div>
+        <div class="f-row">
+          <label class="f-lbl">Brief / Descripción técnica</label>
+          <textarea class="f-ta" id="fbrief" placeholder="Objetivo, formato, mensajes clave..."></textarea>
+        </div>
+        <div class="f-row">
+          <label class="f-lbl">Link de referencia</label>
+          <input class="f-in" id="fref" placeholder="https://...">
+        </div>
+      </div>
+
+      <div id="sp3" style="display: block;">
+        <div class="f-sec">Planificación</div>
+        <div class="f-grid">
+          <div class="f-row">
+            <label class="f-lbl">Fecha de solicitud</label>
+            <input type="date" class="f-in" id="ffsol">
+          </div>
+          <div class="f-row">
+            <label class="f-lbl">Deadline <span class="f-req">*</span></label>
+            <input type="date" class="f-in" id="fdl">
+          </div>
+        </div>
+        <div class="f-row">
+          <label class="f-lbl">Horas estimadas</label>
+          <input type="number" class="f-in" id="fhest" placeholder="0" min="0" step="0.5" style="max-width:130px">
+        </div>
+        <div class="f-row">
+          <label class="f-lbl">Notas adicionales</label>
+          <textarea class="f-ta" id="fnotas" placeholder="Contexto..."></textarea>
+        </div>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn" id="btn-atras" style="display: inline-flex;" onclick="prevSp()">← Atrás</button>
+      <div style="flex:1"></div>
+      <button class="btn btn-primary" id="btn-next" onclick="nextSp()">✓ Crear Tarea</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ CONFIRM DELETE ══ -->
+<div class="overlay" id="ov-del" onclick="ovClick(event,&#39;ov-del&#39;,closeConfirm)">
+  <div class="confirm-box">
+    <div class="confirm-ico">🗑️</div>
+    <div class="confirm-ttl">¿Eliminar tarea?</div>
+    <div class="confirm-msg" id="confirm-msg">"Experiencia Oficina" se eliminará permanentemente.</div>
+    <div class="confirm-btns">
+      <button class="btn" style="flex:1" onclick="closeConfirm()">Cancelar</button>
+      <button class="btn btn-danger" style="flex:1" onclick="doDelete()">Sí, eliminar</button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ═══════════════════════════
+   CONSTANTS
+═══════════════════════════ */
+const MARCAS_DATA = {
+  'Latindash':    { estado:'Sin brandbook', canales:['TikTok','Facebook','Instagram'], tareas:'Web diseño, redes, pauta Nokal', notas:'Artes actuales solo Nokal',        color:'#1A56DB', bg:'#EBF0FF' },
+  'Tlanezi':      { estado:'En desarrollo', canales:['Instagram','Web'],              tareas:'Branding, empaque, redes, website', notas:'Premium, minimalista, posible USA', color:'#7C3AED', bg:'#F0EBFF' },
+  '503 Cheros':   { estado:'Rebranding',    canales:['Instagram','Web'],              tareas:'Nuevo brandbook, redes, identidad', notas:'Orgullo salvadoreño',             color:'#D4380D', bg:'#FFF0EB' },
+  'Sivara Foods': { estado:'Nueva marca',   canales:['Pendiente'],                   tareas:'Propuesta logo, branding',          notas:'Juanita enviará referencias',     color:'#057A55', bg:'#E8F8F2' },
+  'Marca Rene':   { estado:'Personal',      canales:['LinkedIn','IG'],               tareas:'Definir estrategia personal',       notas:'Marca personal',                  color:'#B45309', bg:'#FDF5E4' },
+  'Nou Express':  { estado:'Rebranding',    canales:['LinkedIn'],                    tareas:'Rebranding + LinkedIn',             notas:'Logística',                       color:'#C81E1E', bg:'#FFF1F1' }
+};
+
+const MBADGE = {
+  'Latindash':'mb-latindash','Tlanezi':'mb-tlanezi','503 Cheros':'mb-503',
+  'Sivara Foods':'mb-sivara','Marca Rene':'mb-rene','Nou Express':'mb-nou'
+};
+
+const ESTADOS = {
+  sin:  { lbl:'⚪ Sin Comenzar', cls:'es-sin',  lcls:'lr-estado-sel es-sin' },
+  proc: { lbl:'🔵 En Proceso',   cls:'es-proc', lcls:'lr-estado-sel es-proc' },
+  rev:  { lbl:'🟡 En Revisión',  cls:'es-rev',  lcls:'lr-estado-sel es-rev' },
+  corr: { lbl:'🟠 En Corrección',cls:'es-corr', lcls:'lr-estado-sel es-corr' },
+  esp:  { lbl:'🟣 En Espera',    cls:'es-esp',  lcls:'lr-estado-sel es-esp' },
+  done: { lbl:'✅ Terminado',    cls:'es-done', lcls:'lr-estado-sel es-done' }
+};
+
+const EBADGE = {
+  'Sin brandbook':{ bg:'#FEE2E2', c:'#B91C1C' },
+  'En desarrollo':{ bg:'#DBEAFE', c:'#1D4ED8' },
+  'Rebranding':   { bg:'#FFEDD5', c:'#C2410C' },
+  'Nueva marca':  { bg:'#D1FAE5', c:'#065F46' },
+  'Personal':     { bg:'#FEF3C7', c:'#92400E' }
+};
+
+/* ═══════════════════════════
+   STATE
+═══════════════════════════ */
+let tasks = [];
+let nid = 1;
+let curSp = 1;
+let viewMode = 'card'; // 'card' | 'list'
+let pendingDel = null;
+
+/* ═══════════════════════════
+   UTILS
+═══════════════════════════ */
+const $ = id => document.getElementById(id);
+const genId = () => 'T' + String(nid++).padStart(3,'0');
+const today = () => new Date().toISOString().split('T')[0];
+
+function daysLeft(dl) {
+  if (!dl) return null;
+  const n = new Date(); n.setHours(0,0,0,0);
+  return Math.round((new Date(dl+'T00:00:00') - n) / 86400000);
+}
+
+function fmtDate(d) {
+  if (!d) return '—';
+  const [y,m,day] = d.split('-');
+  return `${day}/${m}`;
+}
+
+function daysPill(t) {
+  if (t.estado === 'done') return `<span class="days-pill dp-done">✓ Listo</span>`;
+  const d = daysLeft(t.deadline);
+  if (d === null) return '';
+  if (d < 0)  return `<span class="days-pill dp-over">−${Math.abs(d)}d vencida</span>`;
+  if (d === 0) return `<span class="days-pill dp-urgent">Hoy!</span>`;
+  if (d <= 2)  return `<span class="days-pill dp-urgent">${d}d</span>`;
+  if (d <= 5)  return `<span class="days-pill dp-warn">${d}d</span>`;
+  return `<span class="days-pill dp-ok">${d}d</span>`;
+}
+
+function stateOpts(cur) {
+  return Object.entries(ESTADOS).map(([k,v])=>`<option value="${k}"${cur===k?' selected':''}>${v.lbl}</option>`).join('');
+}
+
+/* ═══════════════════════════
+   NAVIGATION
+═══════════════════════════ */
+function goModule(name, btn) {
+  document.querySelectorAll('.module').forEach(m => m.classList.remove('active'));
+  $('mod-'+name).classList.add('active');
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  if (name === 'plan')  renderPlan();
+  if (name === 'horas') renderHoras();
+  if (name === 'flujo') { renderFlujo(); updateStats(); }
+}
+
+/* ═══════════════════════════
+   VIEW TOGGLE
+═══════════════════════════ */
+function setView(v) {
+  viewMode = v;
+  $('vbtn-card').className = 'vbtn' + (v==='card'?' active':'');
+  $('vbtn-list').className = 'vbtn' + (v==='list'?' active':'');
+  renderFlujo();
+}
+
+/* ═══════════════════════════
+   RENDER FLUJO
+═══════════════════════════ */
+function renderFlujo() {
+  const marca  = $('f-marca').value;
+  const estado = $('f-estado').value;
+  const prio   = $('f-prio').value;
+  const search = $('f-search').value.toLowerCase();
+
+  const fil = tasks.filter(t => {
+    if (marca  && t.marca   !== marca)  return false;
+    if (estado && t.estado  !== estado) return false;
+    if (prio   && t.prio    !== prio)   return false;
+    if (search && !t.nombre.toLowerCase().includes(search) && !t.id.includes(search.toUpperCase())) return false;
+    return true;
+  });
+
+  const area = $('task-area');
+
+  if (!fil.length) {
+    area.innerHTML = `<div class="empty-state"><div class="empty-ico">📋</div><div class="empty-txt">No hay tareas que mostrar</div><div class="empty-sub">Ajusta los filtros o crea una nueva tarea</div></div>`;
+    updateStats();
+    return;
+  }
+
+  area.innerHTML = viewMode === 'card' ? renderCards(fil) : renderList(fil);
+  updateStats();
+}
+
+function renderCards(list) {
+  return `<div class="task-grid">${list.map(t => {
+    const md = MARCAS_DATA[t.marca] || {};
+    const pCls = {alta:'p-alta',media:'p-media',baja:'p-baja'}[t.prio]||'';
+    const pLbl = {alta:'🔥 Alta',media:'⚡ Media',baja:'🟢 Baja'}[t.prio]||t.prio;
+    const ec = ESTADOS[t.estado]||ESTADOS.sin;
+    return `<div class="task-card ${t.estado==='done'?'done-card':''}">
+      <div class="card-color-bar" style="background:${md.color||'#CCC'}"></div>
+      <div class="card-top">
+        <div class="card-badges">
+          <span class="mbadge ${MBADGE[t.marca]||''}">${t.marca}</span>
+          <span class="pbadge ${pCls}">${pLbl}</span>
+        </div>
+        <button class="card-menu-btn" onclick="askDelete('${t.id}')" title="Eliminar">✕</button>
+      </div>
+      <div class="card-body">
+        <div class="card-name">${t.nombre}</div>
+        <div class="card-meta">
+          <span class="card-meta-item"><span class="card-meta-ico">👤</span>${t.rol||'—'}</span>
+          ${t.asset ? `<span class="card-meta-item"><span class="card-meta-ico">📄</span>${t.asset}</span>` : ''}
+          ${t.plat  ? `<span class="card-meta-item"><span class="card-meta-ico">📍</span>${t.plat}</span>`  : ''}
+          ${t.hEst  ? `<span class="card-meta-item"><span class="card-meta-ico">⏱</span>${t.hEst}h est.</span>` : ''}
+        </div>
+        <div style="margin-top:8px;display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+          ${daysPill(t)}
+          ${t.deadline ? `<span style="font-size:11px;color:var(--text3);font-family:var(--mono)">${fmtDate(t.deadline)}</span>` : ''}
+          <span style="font-family:var(--mono);font-size:10.5px;color:var(--text3)">${t.id}</span>
+        </div>
+      </div>
+      <div class="card-footer">
+        <select class="estado-select ${ec.cls}" onchange="changeEstado('${t.id}',this)">
+          ${stateOpts(t.estado)}
+        </select>
+      </div>
+    </div>`;
+  }).join('')}</div>`;
+}
+
+function renderList(list) {
+  const header = `<div class="list-header">
+    <div class="lh-cell">ID</div>
+    <div class="lh-cell">Tarea</div>
+    <div class="lh-cell">Estado</div>
+    <div class="lh-cell">Marca</div>
+    <div class="lh-cell">Prioridad</div>
+    <div class="lh-cell">Días</div>
+    <div class="lh-cell">H.Est</div>
+    <div class="lh-cell"></div>
+  </div>`;
+
+  const rows = list.map(t => {
+    const ec = ESTADOS[t.estado]||ESTADOS.sin;
+    const pCls = {alta:'p-alta',media:'p-media',baja:'p-baja'}[t.prio]||'';
+    const pLbl = {alta:'🔥 Alta',media:'⚡ Media',baja:'🟢 Baja'}[t.prio]||t.prio;
+    const md = MARCAS_DATA[t.marca]||{};
+    return `<div class="list-row ${t.estado==='done'?'done-row':''}">
+      <div class="lr-cell lr-id" style="padding-left:14px">${t.id}</div>
+      <div class="lr-cell lr-name">${t.nombre}</div>
+      <div class="lr-cell">
+        <select class="lr-estado-sel ${ec.cls}" onchange="changeEstado('${t.id}',this)" style="width:128px">
+          ${stateOpts(t.estado)}
+        </select>
+      </div>
+      <div class="lr-cell"><span class="mbadge ${MBADGE[t.marca]||''}">${t.marca}</span></div>
+      <div class="lr-cell"><span class="pbadge ${pCls}">${pLbl}</span></div>
+      <div class="lr-cell">${daysPill(t)}</div>
+      <div class="lr-cell" style="font-family:var(--mono);font-size:11.5px;color:var(--text3)">${t.hEst?t.hEst+'h':'—'}</div>
+      <div class="lr-del"><button class="delbtn" onclick="askDelete('${t.id}')">✕</button></div>
+    </div>`;
+  }).join('');
+
+  return header + `<div class="task-list">${rows}</div>`;
+}
+
+/* ═══════════════════════════
+   ESTADO & STATS
+═══════════════════════════ */
+function changeEstado(id, sel) {
+  const t = tasks.find(t=>t.id===id);
+  if (!t) return;
+  t.estado = sel.value;
+  sel.className = `${sel.classList[0]} ${(ESTADOS[t.estado]||ESTADOS.sin).cls}`;
+  const card = sel.closest('.task-card');
+  const row  = sel.closest('.list-row,.done-row');
+  if (card) card.className = `task-card ${t.estado==='done'?'done-card':''}`;
+  if (row)  row.className  = `list-row ${t.estado==='done'?'done-row':''}`;
+  updateStats();
+}
+
+function updateStats() {
+  $('s-total').textContent = tasks.length;
+  $('s-proc').textContent  = tasks.filter(t=>t.estado==='proc').length;
+  $('s-rev').textContent   = tasks.filter(t=>t.estado==='rev').length;
+  $('s-done').textContent  = tasks.filter(t=>t.estado==='done').length;
+  $('s-venc').textContent  = tasks.filter(t=>t.estado!=='done' && daysLeft(t.deadline)<0).length;
+  $('nb-flujo').textContent = tasks.filter(t=>t.estado!=='done').length;
+  $('nb-horas').textContent = tasks.filter(t=>t.estado==='done').length;
+}
+
+/* ═══════════════════════════
+   DELETE
+═══════════════════════════ */
+function askDelete(id) {
+  pendingDel = id;
+  const t = tasks.find(t=>t.id===id);
+  $('confirm-msg').textContent = t ? `"${t.nombre}" se eliminará permanentemente.` : 'Esta acción no se puede deshacer.';
+  $('ov-del').classList.add('open');
+}
+function closeConfirm() { $('ov-del').classList.remove('open'); pendingDel=null; }
+function doDelete() {
+  if (!pendingDel) return;
+  tasks = tasks.filter(t=>t.id!==pendingDel);
+  closeConfirm();
+  renderFlujo();
+}
+
+/* ═══════════════════════════
+   MODAL
+═══════════════════════════ */
+function openModal()  { curSp=1; $('ov-modal').classList.add('open'); $('ffsol').value=today(); showSp(1); }
+function closeModal() { $('ov-modal').classList.remove('open'); clearForm(); }
+function ovClick(e, ovId, fn) { if (e.target.id===ovId) fn(); }
+
+function clearForm() {
+  ['fn','fm','fsol','frol','fprio','fasset','fplat','fbrief','fref','fdl','fhest','fnotas'].forEach(id=>{ const el=$(id); if(el) el.value=''; });
+  $('ffsol').value = today();
+}
+
+function showSp(n) {
+  curSp = n;
+  [1,2,3].forEach(i => {
+    $(  'sp'+i).style.display = i===n ? 'block' : 'none';
+    $('sd'+i).className = 'sdot'+(i<=n?' on':'');
+  });
+  const lbls = ['','Identidad','Especificaciones','Planificación'];
+  $('m-lbl').textContent = `Paso ${n} de 3 — ${lbls[n]}`;
+  $('btn-atras').style.display = n>1 ? 'inline-flex' : 'none';
+  $('btn-next').textContent = n<3 ? 'Siguiente →' : '✓ Crear Tarea';
+}
+
+function nextSp() {
+  if (curSp===1) {
+    if (!$('fn').value.trim()||!$('fm').value||!$('frol').value||!$('fprio').value)
+      return alert('Completa los campos requeridos (*)');
+    showSp(2);
+  } else if (curSp===2) {
+    if (!$('fasset').value||!$('fplat').value)
+      return alert('Completa los campos requeridos (*)');
+    showSp(3);
+  } else {
+    if (!$('fdl').value) return alert('Ingresa el deadline');
+    saveTask();
+  }
+}
+
+function prevSp() { if (curSp>1) showSp(curSp-1); }
+
+function saveTask() {
+  tasks.push({
+    id: genId(),
+    nombre: $('fn').value.trim(),
+    marca:  $('fm').value,
+    sol:    $('fsol').value.trim(),
+    rol:    $('frol').value,
+    prio:   $('fprio').value,
+    asset:  $('fasset').value,
+    plat:   $('fplat').value,
+    brief:  $('fbrief').value.trim(),
+    ref:    $('fref').value.trim(),
+    fechaSol: $('ffsol').value,
+    deadline: $('fdl').value,
+    hEst:  parseFloat($('fhest').value)||0,
+    notas: $('fnotas').value.trim(),
+    estado: 'sin',
+    hReal: 0
+  });
+  closeModal();
+  renderFlujo();
+}
+
+/* ═══════════════════════════
+   PLAN GENERAL
+═══════════════════════════ */
+function renderPlan() {
+  $('plan-grid').innerHTML = Object.entries(MARCAS_DATA).map(([marca,d]) => {
+    const total  = tasks.filter(t=>t.marca===marca).length;
+    const act    = tasks.filter(t=>t.marca===marca && t.estado!=='done').length;
+    const term   = tasks.filter(t=>t.marca===marca && t.estado==='done').length;
+    const pct    = Math.max(0, Math.round(100-(act*14)));
+    const pColor = pct>=75?'#059669':pct>=50?'#D97706':'#DC2626';
+    const eb     = EBADGE[d.estado]||{bg:'#F3F4F6',c:'#6B7280'};
+    const slug   = marca.replace(/\s+/g,'-').toLowerCase();
+
+    return `<div class="plan-card" id="pc-${slug}">
+      <div class="plan-card-stripe" style="background:${d.color}"></div>
+      <div class="plan-card-head">
+        <div class="plan-marca" style="color:${d.color}">${marca}</div>
+        <div class="plan-head-r">
+          <span class="plan-estado" style="background:${eb.bg};color:${eb.c}">${d.estado}</span>
+          <button class="btn-edit-plan" onclick="togglePlanEdit('${slug}')" title="Editar">✎</button>
+        </div>
+      </div>
+      <div class="plan-card-body" id="pcb-${slug}">
+        <div class="plan-row">
+          <span class="plan-k">Tareas</span>
+          <span class="plan-v">${d.tareas}</span>
+        </div>
+        <div class="plan-row">
+          <span class="plan-k">Canales</span>
+          <div>${d.canales.map(c=>`<span class="canal-tag">${c}</span>`).join('')}</div>
+        </div>
+        <div class="plan-row">
+          <span class="plan-k">Notas</span>
+          <span class="plan-v">${d.notas}</span>
+        </div>
+        <div class="plan-stats">
+          <div class="pstat"><div class="pstat-num">${total}</div><div class="pstat-lbl">Total</div></div>
+          <div class="pstat"><div class="pstat-num" style="color:#D97706">${act}</div><div class="pstat-lbl">Activas</div></div>
+          <div class="pstat"><div class="pstat-num" style="color:#059669">${term}</div><div class="pstat-lbl">Listas</div></div>
+        </div>
+        <div class="salud-block">
+          <div class="salud-head">
+            <span class="salud-lbl">Salud operativa</span>
+            <span class="salud-pct" style="color:${pColor}">${pct}%</span>
+          </div>
+          <div class="salud-track"><div class="salud-fill" style="width:${pct}%;background:${pColor}"></div></div>
+        </div>
+      </div>
+      <div class="plan-edit-panel" id="pep-${slug}">
+        <div class="edit-ttl">✎ Editar ${marca}</div>
+        <div class="edit-f">
+          <div class="edit-l">Estado actual</div>
+          <select class="edit-s" id="pe-est-${slug}">
+            ${['Sin brandbook','En desarrollo','Rebranding','Nueva marca','Personal'].map(s=>`<option${s===d.estado?' selected':''}>${s}</option>`).join('')}
+          </select>
+        </div>
+        <div class="edit-f">
+          <div class="edit-l">Tareas clave</div>
+          <input class="edit-i" id="pe-tar-${slug}" value="${d.tareas}">
+        </div>
+        <div class="edit-f">
+          <div class="edit-l">Canales (separados por coma)</div>
+          <input class="edit-i" id="pe-can-${slug}" value="${d.canales.join(', ')}">
+        </div>
+        <div class="edit-f">
+          <div class="edit-l">Notas</div>
+          <textarea class="edit-ta" id="pe-not-${slug}">${d.notas}</textarea>
+        </div>
+        <div class="edit-actions">
+          <button class="btn-cancel" onclick="togglePlanEdit('${slug}')">Cancelar</button>
+          <button class="btn-save" onclick="savePlanEdit('${marca}','${slug}')">Guardar</button>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function togglePlanEdit(slug) {
+  $('pep-'+slug).classList.toggle('open');
+}
+
+function savePlanEdit(marca, slug) {
+  MARCAS_DATA[marca].estado  = $(`pe-est-${slug}`).value;
+  MARCAS_DATA[marca].tareas  = $(`pe-tar-${slug}`).value;
+  MARCAS_DATA[marca].canales = $(`pe-can-${slug}`).value.split(',').map(s=>s.trim()).filter(Boolean);
+  MARCAS_DATA[marca].notas   = $(`pe-not-${slug}`).value;
+  renderPlan();
+}
+
+/* ═══════════════════════════
+   HORAS
+═══════════════════════════ */
+function renderHoras() {
+  const done = tasks.filter(t=>t.estado==='done');
+  const marcas = Object.keys(MARCAS_DATA);
+  const maxH = Math.max(...marcas.map(m=>{
+    const mt = done.filter(t=>t.marca===m);
+    return Math.max(mt.reduce((s,t)=>s+(t.hEst||0),0), mt.reduce((s,t)=>s+(t.hReal||0),0));
+  }), 1);
+
+  // Resumen por marca
+  $('h-marcas').innerHTML = marcas.map(m=>{
+    const mt   = done.filter(t=>t.marca===m);
+    const est  = mt.reduce((s,t)=>s+(t.hEst||0),0);
+    const real = mt.reduce((s,t)=>s+(t.hReal||0),0);
+    if (!est && !real) return '';
+    const ep = Math.round((est/maxH)*100);
+    const rp = Math.round((real/maxH)*100);
+    return `<div class="mrow">
+      <div class="mrow-name" style="color:${MARCAS_DATA[m].color}">${m}</div>
+      <div class="mrow-bars">
+        <div class="mini-brow">
+          <span class="mini-lbl">Est</span>
+          <div class="mini-track"><div class="mini-fill" style="width:${ep}%;background:#D1D5DB"></div></div>
+          <span class="mini-val">${est.toFixed(1)}h</span>
+        </div>
+        <div class="mini-brow">
+          <span class="mini-lbl">Real</span>
+          <div class="mini-track"><div class="mini-fill" style="width:${rp}%;background:${real>est?'#DC2626':'#059669'}"></div></div>
+          <span class="mini-val" style="color:${real>est?'#DC2626':'#059669'};font-weight:700">${real.toFixed(1)}h</span>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+
+  // Totales
+  const totalEst  = done.reduce((s,t)=>s+(t.hEst||0),0);
+  const totalReal = done.reduce((s,t)=>s+(t.hReal||0),0);
+  const dev = totalReal - totalEst;
+  $('h-totales').innerHTML = `
+    <div class="total-box"><div class="total-num">${totalEst.toFixed(1)}h</div><div class="total-lbl">Estimadas</div></div>
+    <div class="total-box"><div class="total-num" style="color:${totalReal>totalEst?'#DC2626':'#059669'}">${totalReal.toFixed(1)}h</div><div class="total-lbl">Reales</div></div>
+    <div class="total-box"><div class="total-num" style="color:${dev>0?'#DC2626':dev<0?'#059669':'var(--text3)'}">${dev>0?'+':''}${dev.toFixed(1)}h</div><div class="total-lbl">Desviación</div></div>`;
+
+  // Chart
+  $('h-chart').innerHTML = marcas.map(m=>{
+    const mt   = done.filter(t=>t.marca===m);
+    const est  = mt.reduce((s,t)=>s+(t.hEst||0),0);
+    const real = mt.reduce((s,t)=>s+(t.hReal||0),0);
+    if (!est && !real) return '';
+    const ep = Math.round((est/maxH)*100);
+    const rp = Math.round((real/maxH)*100);
+    const rcolor = real>est?'#DC2626':'#059669';
+    return `<div class="chart-bar-row">
+      <div class="chart-top-row">
+        <span class="chart-marca">${m}</span>
+        <span class="chart-nums">${est.toFixed(1)}h est · <span style="color:${rcolor};font-weight:700">${real.toFixed(1)}h real</span></span>
+      </div>
+      <div class="chart-track">
+        <div class="chart-est-bar"  style="width:${ep}%"></div>
+        <div class="chart-real-bar" style="width:${rp}%;background:${rcolor}88"></div>
+      </div>
+    </div>`;
+  }).join('');
+
+  // Tabla
+  const tbody = $('h-tbody');
+  if (!done.length) {
+    tbody.innerHTML = `<tr><td colspan="6" style="padding:36px;text-align:center;color:var(--text3)">Marca tareas como ✅ Terminado para registrar horas aquí.</td></tr>`;
+    return;
+  }
+
+  tbody.innerHTML = done.map(t=>{
+    const dev = (t.hReal||0)-(t.hEst||0);
+    let devHtml;
+    if (!t.hReal) devHtml = `<span class="dev-chip dev-zero">Pendiente</span>`;
+    else if (dev===0) devHtml = `<span class="dev-chip dev-ok">En punto ✓</span>`;
+    else if (dev>0)   devHtml = `<span class="dev-chip dev-over">+${dev.toFixed(1)}h extra</span>`;
+    else              devHtml = `<span class="dev-chip dev-ok">${Math.abs(dev).toFixed(1)}h ahorradas ✓</span>`;
+
+    return `<tr>
+      <td style="font-family:var(--mono);font-size:11px;color:var(--text3)">${t.id}</td>
+      <td style="font-weight:700;max-width:180px">${t.nombre}</td>
+      <td><span class="mbadge ${MBADGE[t.marca]||''}">${t.marca}</span></td>
+      <td style="font-family:var(--mono);font-size:12px;color:var(--text3)">${(t.hEst||0).toFixed(1)}h</td>
+      <td>
+        <input type="number" class="h-input" value="${t.hReal||''}" min="0" step="0.5" placeholder="0.0"
+          oninput="setHReal('${t.id}',this.value)">
+      </td>
+      <td>${devHtml}</td>
+    </tr>`;
+  }).join('');
+}
+
+function setHReal(id, val) {
+  const t = tasks.find(t=>t.id===id);
+  if (!t) return;
+  t.hReal = parseFloat(val)||0;
+  // Update totals & chart without re-rendering table (preserve focus)
+  const done = tasks.filter(t=>t.estado==='done');
+  const te = done.reduce((s,t)=>s+(t.hEst||0),0);
+  const tr = done.reduce((s,t)=>s+(t.hReal||0),0);
+  const dv = tr-te;
+  $('h-totales').innerHTML = `
+    <div class="total-box"><div class="total-num">${te.toFixed(1)}h</div><div class="total-lbl">Estimadas</div></div>
+    <div class="total-box"><div class="total-num" style="color:${tr>te?'#DC2626':'#059669'}">${tr.toFixed(1)}h</div><div class="total-lbl">Reales</div></div>
+    <div class="total-box"><div class="total-num" style="color:${dv>0?'#DC2626':dv<0?'#059669':'var(--text3)'}">${dv>0?'+':''}${dv.toFixed(1)}h</div><div class="total-lbl">Desviación</div></div>`;
+}
+
+/* ═══════════════════════════
+   EXPORT
+═══════════════════════════ */
+function exportCSV() {
+  const hdr = ['ID','Tarea','Marca','Rol','Asset','Plataforma','Estado','Prioridad','Deadline','H.Est','H.Reales'];
+  const rows = tasks.map(t=>[t.id,t.nombre,t.marca,t.rol,t.asset||'',t.plat||'',(ESTADOS[t.estado]||ESTADOS.sin).lbl,t.prio,t.deadline,t.hEst,t.hReal||0]);
+  const csv = [hdr,...rows].map(r=>r.map(c=>`"${(c||'').toString().replace(/"/g,'""')}"`).join(',')).join('\n');
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'}));
+  a.download='flujo_marketing.csv'; a.click();
+}
+
+/* ═══════════════════════════
+   DEMO
+═══════════════════════════ */
+function loadDemo() {
+  const d = [
+    { nombre:'Carrusel promoción mayo',         marca:'Latindash',    sol:'Ronald',  rol:'Diseño',             prio:'alta',  asset:'Post Estático',  plat:'Instagram', deadline:'2025-05-10', hEst:4,  estado:'proc', hReal:0 },
+    { nombre:'Brandbook identidad 503 Cheros',  marca:'503 Cheros',   sol:'Ronald',  rol:'Estrategia',         prio:'alta',  asset:'Presentación',   plat:'Interno',   deadline:'2025-05-20', hEst:12, estado:'sin',  hReal:0 },
+    { nombre:'Blog post: Logística 2025',        marca:'Nou Express',  sol:'Rene',    rol:'Content Management', prio:'media', asset:'Blog Post',       plat:'LinkedIn',  deadline:'2025-05-08', hEst:3,  estado:'rev',  hReal:2.5 },
+    { nombre:'Propuesta logo Sivara Foods',     marca:'Sivara Foods', sol:'Juanita', rol:'Diseño',             prio:'media', asset:'Otro',           plat:'Interno',   deadline:'2025-05-15', hEst:8,  estado:'esp',  hReal:0 },
+    { nombre:'Reels nueva colección Tlanezi',   marca:'Tlanezi',      sol:'Ronald',  rol:'Diseño',             prio:'baja',  asset:'Video / Reel',   plat:'Instagram', deadline:'2025-05-25', hEst:6,  estado:'sin',  hReal:0 },
+    { nombre:'Campaña ads Facebook Latindash',  marca:'Latindash',    sol:'Ronald',  rol:'Marketing',          prio:'alta',  asset:'Ad Creativo',    plat:'Facebook',  deadline:'2025-05-05', hEst:2,  estado:'done', hReal:2.5 },
+    { nombre:'Estrategia LinkedIn personal',    marca:'Marca Rene',   sol:'Rene',    rol:'Estrategia',         prio:'media', asset:'Otro',           plat:'LinkedIn',  deadline:'2025-05-18', hEst:5,  estado:'proc', hReal:0 },
+    { nombre:'Newsletter mayo Nou Express',     marca:'Nou Express',  sol:'Rene',    rol:'Content Management', prio:'baja',  asset:'Newsletter',     plat:'Email',     deadline:'2025-05-12', hEst:3,  estado:'corr', hReal:0 },
+  ];
+  tasks = d.map(t=>({...t, id:genId(), brief:'', ref:'', fechaSol:today(), notas:''}));
+  renderFlujo();
+  updateStats();
+}
+
+loadDemo();
+</script>
+
+
+</body></html>
